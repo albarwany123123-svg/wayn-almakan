@@ -1,0 +1,1698 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="وِين المكان؟ ألعاب ومنافسات وموسوعة تفاعلية عن سلطنة عُمان — 11 محافظة و63 ولاية">
+<title>وِين المكان؟ | Where Is It?</title>
+<style>
+:root{
+  --bg:#071b25;
+  --panel:#102b36;
+  --panel2:#163945;
+  --ink:#f4f7f5;
+  --muted:#afc2c4;
+  --gold:#e9b95e;
+  --teal:#55c7b3;
+  --line:#28505a;
+  --good:#1d7a5e;
+  --bad:#8e3939;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:radial-gradient(circle at 85% 0,#17404a 0,transparent 32%),radial-gradient(circle at 10% 35%,#102e3a 0,transparent 28%),var(--bg);
+  color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+  line-height:1.65;
+  min-height:100vh;
+}
+button,input,select,textarea{font:inherit}
+button{
+  cursor:pointer;
+  border:0;
+  border-radius:12px;
+  padding:10px 16px;
+  background:var(--gold);
+  color:#14242a;
+  font-weight:750;
+  transition:transform .12s,filter .15s,border-color .15s,background .15s;
+}
+button:hover:not(:disabled){filter:brightness(1.07)}
+button:active:not(:disabled){transform:translateY(1px)}
+button.secondary{background:#214651;color:var(--ink);border:1px solid #37616b}
+button.teal{background:var(--teal);color:#0b2229}
+button.danger{background:#5d2828;color:#ffd7d7;border:1px solid #8a4040}
+button.sm{padding:6px 11px;font-size:.86rem;border-radius:9px}
+button:disabled{opacity:.5;cursor:not-allowed}
+button:focus,input:focus,select:focus,textarea:focus{outline:2px solid var(--teal);outline-offset:2px}
+header{
+  position:sticky;top:0;z-index:25;
+  background:#071b25f0;
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(12px);
+}
+.nav{
+  max-width:1160px;margin:auto;padding:11px 18px;
+  display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap;
+}
+.brand-group{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font-weight:900;font-size:1.15rem;color:var(--gold);letter-spacing:-.2px}
+.conn-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:3px 10px;border-radius:999px;font-size:.78rem;font-weight:700;
+  border:1px solid var(--line);background:#0f2a35;color:var(--muted);
+}
+.conn-pill .dot{width:8px;height:8px;border-radius:50%;background:var(--muted);display:inline-block}
+.conn-pill.online{border-color:#2a7d66;color:#9df0d7;background:#0d2f2c}
+.conn-pill.online .dot{background:#3fe0a8;box-shadow:0 0 8px #3fe0a8}
+.conn-pill.local{border-color:#8b6c30;color:#f4d38a;background:#262319}
+.conn-pill.local .dot{background:var(--gold)}
+.navlinks{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.navlinks button{background:transparent;color:var(--muted);padding:7px 9px;font-size:.9rem;font-weight:650}
+.navlinks button:hover{color:var(--gold);background:#122e39}
+.navlinks button.secondary{background:#214651;color:var(--ink);padding:6px 11px}
+.wrap{max-width:1160px;margin:auto;padding:22px 18px}
+.hero{
+  border:1px solid #2c5962;border-radius:26px;padding:32px;
+  background:linear-gradient(120deg,#123744,#0d2631 65%,#193b40);
+  display:grid;grid-template-columns:1.45fr .75fr;gap:20px;align-items:center;overflow:hidden;
+}
+.kicker{color:var(--teal);font-weight:800;font-size:.94rem}
+.hero h1{font-size:clamp(1.85rem,4.4vw,3.2rem);line-height:1.18;margin:10px 0}
+.hero p{color:var(--muted);max-width:650px;margin:0}
+.hero-art{font-size:clamp(4.4rem,10.5vw,8rem);text-align:center;filter:drop-shadow(0 12px 20px #0008);user-select:none}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.stat,.card,.sectionbox{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+.stat b{display:block;font-size:1.35rem;color:var(--gold);word-break:break-word}
+.muted{color:var(--muted)}
+h2{margin:0 0 12px;font-size:1.45rem}
+h3{margin:0 0 8px}
+.section{margin-top:32px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.card{transition:.18s}
+.card:hover{transform:translateY(-2px);border-color:#4b8a8b}
+.card .emoji{font-size:2rem}
+.card h3{margin:6px 0}
+.card p{color:var(--muted);margin:4px 0 12px;font-size:.95rem}
+.tag{
+  display:inline-block;border:1px solid #38636a;border-radius:20px;
+  padding:2px 10px;color:var(--teal);font-size:.82rem;margin:2px;background:#0d252e;
+}
+.tag.clickable{cursor:pointer;transition:.14s}
+.tag.clickable:hover{background:#184550;border-color:var(--gold);color:var(--gold)}
+.tag.active{background:var(--gold);color:#14242a;border-color:var(--gold);font-weight:750}
+.sectionbox{margin-top:16px}
+.hidden{display:none!important}
+.field{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch}
+.field input,.field select,.field textarea{
+  min-width:160px;flex:1;background:#071b25;color:white;
+  border:1px solid var(--line);border-radius:10px;padding:10px 12px;
+}
+.field select option{background:#102b36}
+.mode-note{
+  margin-bottom:12px;padding:10px 14px;border-radius:12px;
+  border:1px solid #79612f;background:#252218;color:#f5d999;font-size:.92rem;
+}
+.mode-note.ok{border-color:#2a7d66;background:#0f2d2a;color:#a6f0db}
+.game-top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid #1e424c}
+.progress-wrap{height:7px;background:#0b2029;border-radius:999px;overflow:hidden;margin:10px 0 14px;border:1px solid #1d404a}
+.progress-bar{height:100%;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .25s ease}
+.score-strip{
+  display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:12px 0;
+}
+.score-chip{
+  background:#0d252e;border:1px solid var(--line);border-radius:12px;
+  padding:6px 14px;font-size:.92rem;display:inline-flex;align-items:center;gap:6px;
+}
+.score-chip b{color:var(--gold)}
+.score-chip.teal b{color:var(--teal)}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.answers button{
+  background:#1d4651;color:var(--ink);text-align:start;border:1px solid #37636d;
+  padding:12px 14px;font-weight:650;
+}
+.answers button.good{background:var(--good)!important;border-color:#44cf9e!important;color:#fff!important}
+.answers button.bad{background:var(--bad)!important;border-color:#e07878!important;color:#fff!important}
+.answers button.picked{border-color:var(--gold)!important;background:#264f5a!important}
+.feedback-box{
+  margin-top:12px;padding:10px 14px;border-radius:12px;font-weight:650;font-size:.95rem;
+  border:1px solid var(--line);background:#0c242d;
+}
+.feedback-box.good{border-color:#34ad84;background:#10382e;color:#b8f9df}
+.feedback-box.bad{border-color:#b85050;background:#3a1f22;color:#ffd4d4}
+.mode-tabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:12px}
+.xo-controls{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;margin:10px 0}
+.xo-controls select{background:#071b25;color:#fff;border:1px solid var(--line);border-radius:9px;padding:6px 10px}
+.xo{display:grid;grid-template-columns:repeat(3,96px);gap:10px;justify-content:center;margin:18px auto}
+.xo button{
+  height:96px;font-size:2.35rem;font-weight:900;background:#163945;color:var(--ink);
+  border:2px solid #2e5d68;border-radius:16px;padding:0;display:flex;align-items:center;justify-content:center;
+}
+.xo button:hover:not(:disabled){border-color:var(--gold);background:#1b4553}
+.xo button.mark-x{color:var(--gold)}
+.xo button.mark-o{color:var(--teal)}
+.xo button.win{
+  background:linear-gradient(135deg,#2a5440,#3a4822)!important;
+  border-color:var(--gold)!important;
+  box-shadow:0 0 18px rgba(233,185,94,.45);
+  animation:winPulse .9s ease-in-out infinite alternate;
+}
+@keyframes winPulse{from{transform:scale(1)}to{transform:scale(1.04)}}
+.queue-box{text-align:center;padding:24px 12px}
+.spinner{
+  width:38px;height:38px;border-radius:50%;
+  border:4px solid #214651;border-top-color:var(--gold);
+  margin:0 auto 12px;animation:spin .9s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.invite-box{
+  margin-top:12px;background:#0c232c;border:1px dashed var(--teal);
+  border-radius:14px;padding:14px;text-align:center;
+}
+.invite-code{font-size:1.4rem;font-weight:900;color:var(--gold);letter-spacing:2px;direction:ltr;display:inline-block}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button.active{background:var(--gold);color:#14242a;border:1px solid var(--gold)}
+.list-row{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  padding:10px 12px;border-bottom:1px solid #1f424c;flex-wrap:wrap;
+}
+.list-row:last-child{border-bottom:0}
+.badge{
+  display:inline-flex;align-items:center;gap:4px;background:#173e48;
+  border:1px solid var(--gold);color:var(--gold);border-radius:16px;padding:4px 10px;font-size:.84rem;margin:3px;
+}
+.badge.friend{border-color:var(--teal);color:var(--teal);font-size:.76rem;padding:1px 8px}
+.wilaya-search-box{
+  background:var(--panel);border:1px solid #2f616b;border-radius:18px;padding:16px;margin-bottom:16px;
+}
+.wilaya-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;max-height:220px;overflow-y:auto;padding:2px}
+.w-chip{
+  background:#0d252e;color:var(--ink);border:1px solid #305d67;border-radius:999px;
+  padding:5px 12px;font-size:.85rem;font-weight:650;
+}
+.w-chip:hover{border-color:var(--gold);color:var(--gold)}
+.w-chip.active{background:var(--gold);color:#14242a;border-color:var(--gold)}
+.w-chip small{opacity:.75;font-weight:500}
+.wilaya-detail{
+  margin-top:12px;padding:14px;border-radius:14px;
+  background:linear-gradient(120deg,#123440,#0c232c);border:1px solid var(--teal);
+}
+.toast{
+  position:fixed;bottom:22px;left:50%;transform:translateX(-50%);
+  background:#173e48;border:1px solid var(--teal);color:#fff;
+  padding:11px 18px;border-radius:14px;z-index:80;box-shadow:0 8px 24px #000a;
+  max-width:92vw;text-align:center;font-weight:650;
+}
+.modal-bg{
+  position:fixed;inset:0;background:#000b;z-index:90;
+  display:flex;align-items:center;justify-content:center;padding:16px;
+}
+.modal{
+  background:var(--panel);border:1px solid var(--line);border-radius:20px;
+  max-width:620px;width:100%;max-height:86vh;overflow:auto;padding:22px;
+}
+.modal textarea,.modal select{
+  width:100%;background:#071b25;color:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0;
+}
+footer{margin-top:46px;padding:26px 18px 38px;border-top:1px solid var(--line);text-align:center}
+.footer-links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
+.footer-links button{background:transparent;color:var(--muted);padding:4px 8px;font-size:.9rem}
+.footer-links button:hover{color:var(--gold)}
+.ig-btn{
+  display:inline-flex;align-items:center;gap:8px;padding:12px 26px;border-radius:999px;
+  background:linear-gradient(120deg,var(--gold),var(--teal));color:#0b1f28;
+  font-weight:850;text-decoration:none;font-size:.98rem;box-shadow:0 6px 20px #0006;transition:.2s;
+}
+.ig-btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
+@media(max-width:860px){
+  .hero,.grid,.grid2{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .answers{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+  .hero{padding:22px}
+  .xo{grid-template-columns:repeat(3,82px);gap:8px}
+  .xo button{height:82px;font-size:2rem}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <div class="brand-group">
+      <div class="brand" data-ar="وِين المكان؟ | Where Is It?" data-en="Where Is It? | وِين المكان؟">وِين المكان؟ | Where Is It?</div>
+      <span id="connPill" class="conn-pill local"><span class="dot"></span><span id="connText">وضع محلي</span></span>
+    </div>
+    <div class="navlinks">
+      <button onclick="scrollToId('games')" data-ar="الألعاب" data-en="Games">الألعاب</button>
+      <button onclick="openXO('ai')" data-ar="XO" data-en="XO">XO</button>
+      <button onclick="scrollToId('encyclopedia')" data-ar="الولايات (63)" data-en="63 Wilayats">الولايات (63)</button>
+      <button onclick="scrollToId('online')" data-ar="أونلاين" data-en="Online">أونلاين</button>
+      <button onclick="scrollToId('friends')" data-ar="الأصدقاء" data-en="Friends">الأصدقاء</button>
+      <button onclick="scrollToId('ranks')" data-ar="الترتيب" data-en="Rankings">الترتيب</button>
+      <button class="secondary" id="langBtn" onclick="toggleLang()">EN</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <div class="kicker" data-ar="منصة ألعاب وموسوعة سلطنة عُمان التفاعلية — الإصدار 1.3" data-en="Oman Interactive Games & Encyclopedia — v1.3">منصة ألعاب وموسوعة سلطنة عُمان التفاعلية — الإصدار 1.3</div>
+      <h1 data-ar="تحدَّ أصدقاءك واكتشف كل ولاية في عُمان" data-en="Challenge Friends & Explore Every Wilaya of Oman">تحدَّ أصدقاءك واكتشف كل ولاية في عُمان</h1>
+      <p data-ar="العب مباشرة في الوضع المحلي (XO ضد الذكاء الاصطناعي، وبنك أسئلة كامل، وبحث سريع عن الولايات الـ 63) أو شغّل الخادم للعب الجماعي أونلاين وتحدي أصدقائك عبر واتساب." data-en="Play directly offline (XO vs AI, full quiz bank, quick search across all 63 wilayats) or start the server for live online multiplayer and WhatsApp invites.">العب مباشرة في الوضع المحلي (XO ضد الذكاء الاصطناعي، وبنك أسئلة كامل، وبحث سريع عن الولايات الـ 63) أو شغّل الخادم للعب الجماعي أونلاين وتحدي أصدقائك عبر واتساب.</p>
+      <div class="actions">
+        <button onclick="scrollToId('registerBox')" data-ar="ابدأ اللعب الآن" data-en="Start Playing">ابدأ اللعب الآن</button>
+        <button class="teal" onclick="openXO('ai')" data-ar="XO ضد الذكاء الاصطناعي" data-en="XO vs AI">XO ضد الذكاء الاصطناعي</button>
+        <button class="secondary" onclick="startDaily()" data-ar="التحدي اليومي" data-en="Daily Challenge">التحدي اليومي</button>
+        <button class="secondary" onclick="focusWilayaSearch()" data-ar="بحث الولايات (63)" data-en="Search 63 Wilayats">بحث الولايات (63)</button>
+      </div>
+    </div>
+    <div class="hero-art">🏰</div>
+  </section>
+
+  <div class="stats">
+    <div class="stat"><b id="statOnline">—</b><span class="muted" id="statOnlineLbl" data-ar="متصل الآن" data-en="Online Now">متصل الآن</span></div>
+    <div class="stat"><b id="statMatches">0</b><span class="muted" data-ar="مباراة مكتملة" data-en="Matches Played">مباراة مكتملة</span></div>
+    <div class="stat"><b id="statMyPoints">0</b><span class="muted" data-ar="نقاطي" data-en="My Points">نقاطي</span></div>
+    <div class="stat"><b id="statCup">—</b><span class="muted" data-ar="كأس عُمان الأسبوعي" data-en="Weekly Oman Cup">كأس عُمان الأسبوعي</span></div>
+  </div>
+
+  <section id="registerBox" class="sectionbox">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+      <h2 style="margin:0" data-ar="دخول سريع (بدون بريد أو كلمة مرور)" data-en="Quick Login (No Email or Password)">دخول سريع (بدون بريد أو كلمة مرور)</h2>
+      <button id="logoutBtn" class="secondary sm hidden" onclick="logoutProfile()" data-ar="تغيير الحساب" data-en="Switch Account">تغيير الحساب</button>
+    </div>
+    <p class="muted" style="margin:6px 0 12px" data-ar="اكتب اسمك واختر محافظتك وولايتك من بين 63 ولاية. يُحفظ حسابك محلياً ويُزامن تلقائياً مع الخادم عند الاتصال أونلاين." data-en="Enter your name, governorate, and wilaya (from all 63). Saved locally and synced automatically when online.">اكتب اسمك واختر محافظتك وولايتك من بين 63 ولاية. يُحفظ حسابك محلياً ويُزامن تلقائياً مع الخادم عند الاتصال أونلاين.</p>
+    <div class="field">
+      <input id="playerName" maxlength="24" placeholder="اسم اللاعب" onkeydown="if(event.key==='Enter')saveProfile()">
+      <select id="govSelect" onchange="populateWilayas()"></select>
+      <select id="wilayaSelect"></select>
+      <button onclick="saveProfile()" data-ar="حفظ ودخول" data-en="Save & Enter">حفظ ودخول</button>
+    </div>
+    <div id="profileInfo" class="muted" style="margin-top:10px"></div>
+    <div id="myBadges" style="margin-top:6px"></div>
+  </section>
+
+  <!-- Active Game Arena -->
+  <section id="arena" class="sectionbox hidden">
+    <div class="game-top">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <span class="tag" id="arenaType"></span>
+        <strong id="arenaStatus"></strong>
+      </div>
+      <div class="actions" style="margin:0">
+        <button class="secondary sm hidden" id="copyInviteBtn" onclick="copyInvite()" data-ar="نسخ الرابط" data-en="Copy Link">نسخ الرابط</button>
+        <button class="secondary sm hidden" id="waInviteBtn" onclick="shareWhatsApp()" data-ar="إرسال واتساب" data-en="Share WhatsApp">إرسال واتساب</button>
+        <button class="sm hidden" id="rematchBtn" onclick="requestRematch()" data-ar="إعادة المباراة" data-en="Rematch">إعادة المباراة</button>
+        <button class="danger sm" onclick="leaveArena()" data-ar="إغلاق / خروج" data-en="Close / Leave">إغلاق / خروج</button>
+      </div>
+    </div>
+    <div id="arenaBody" style="margin-top:14px"></div>
+  </section>
+
+  <section id="games" class="section">
+    <h2 data-ar="الألعاب الست" data-en="Six Interactive Games">الألعاب الست</h2>
+    <div class="grid" id="gamesGrid"></div>
+  </section>
+
+  <section id="online" class="section sectionbox">
+    <h2 data-ar="اللعب الجماعي أونلاين" data-en="Online Multiplayer">اللعب الجماعي أونلاين</h2>
+    <div id="onlineModeNote" class="mode-note"></div>
+    <p class="muted" style="margin-top:0" data-ar="اختر نوع اللعبة للبحث عن منافس عشوائي أو إنشاء غرفة خاصة ومشاركة رابط الدعوة." data-en="Pick a game to find a random opponent or create a private room invite link.">اختر نوع اللعبة للبحث عن منافس عشوائي أو إنشاء غرفة خاصة ومشاركة رابط الدعوة.</p>
+    <div class="field">
+      <select id="onlineGameType"></select>
+      <button onclick="matchmake()" data-ar="بحث عن منافس عشوائي" data-en="Find Random Opponent">بحث عن منافس عشوائي</button>
+      <button class="secondary" onclick="createInvite()" data-ar="إنشاء تحدٍّ خاص (رابط)" data-en="Create Private Invite">إنشاء تحدٍّ خاص (رابط)</button>
+    </div>
+  </section>
+
+  <section id="friends" class="section sectionbox">
+    <h2 data-ar="الأصدقاء والمتصلون الآن" data-en="Friends & Online Players">الأصدقاء والمتصلون الآن</h2>
+    <div id="onlineList" class="muted"></div>
+  </section>
+
+  <section id="ranks" class="section sectionbox">
+    <h2 data-ar="الترتيب والإحصاءات" data-en="Leaderboards & Stats">الترتيب والإحصاءات</h2>
+    <div class="tabs" id="rankTabs">
+      <button class="active" data-tab="players" onclick="showRankTab('players',this)" data-ar="اللاعبون" data-en="Players">اللاعبون</button>
+      <button class="secondary" data-tab="wilayas" onclick="showRankTab('wilayas',this)" data-ar="الولايات" data-en="Wilayas">الولايات</button>
+      <button class="secondary" data-tab="governorates" onclick="showRankTab('governorates',this)" data-ar="المحافظات" data-en="Governorates">المحافظات</button>
+      <button class="secondary" data-tab="weeklyWilayas" onclick="showRankTab('weeklyWilayas',this)" data-ar="كأس الأسبوع" data-en="Weekly Cup">كأس الأسبوع</button>
+      <button class="secondary" data-tab="history" onclick="showRankTab('history',this)" data-ar="سجل مبارياتي" data-en="My History">سجل مبارياتي</button>
+    </div>
+    <div id="rankContent"></div>
+  </section>
+
+  <section id="encyclopedia" class="section">
+    <h2 data-ar="موسوعة سلطنة عُمان وبحث الولايات الـ 63" data-en="Oman Encyclopedia & Quick Search (63 Wilayats)">موسوعة سلطنة عُمان وبحث الولايات الـ 63</h2>
+    <div class="wilaya-search-box">
+      <div class="field">
+        <input id="wilayaSearch" type="search" placeholder="ابحث عن ولاية أو محافظة (مثال: نزوى، القابل، بخا، Duqm، صلالة)..." oninput="renderWilayaSearch()">
+        <select id="encGovFilter" onchange="renderWilayaSearch()"></select>
+        <button class="secondary" onclick="clearWilayaSearch()" data-ar="مسح" data-en="Clear">مسح</button>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px">
+        <span class="tag" id="wilayaSearchCount"></span>
+        <span class="muted" style="font-size:.86rem" data-ar="اضغط على أي ولاية لعرض التفاصيل أو اختيارها كولايتك" data-en="Click any wilaya to inspect details or set it as your wilaya">اضغط على أي ولاية لعرض التفاصيل أو اختيارها كولايتك</span>
+      </div>
+      <div id="wilayaChips" class="wilaya-chips"></div>
+      <div id="wilayaDetail" class="wilaya-detail hidden"></div>
+    </div>
+    <div class="grid2" id="encGrid"></div>
+  </section>
+</div>
+
+<footer>
+  <div class="footer-links">
+    <button onclick="openModal('privacy')" data-ar="سياسة الخصوصية" data-en="Privacy Policy">سياسة الخصوصية</button>
+    <button onclick="openModal('terms')" data-ar="شروط الاستخدام" data-en="Terms of Use">شروط الاستخدام</button>
+  </div>
+  <a class="ig-btn" href="https://www.instagram.com/mtllc1/" target="_blank" rel="noopener noreferrer">تابعني على Instagram</a>
+</footer>
+
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+<div id="modalBg" class="modal-bg hidden" onclick="if(event.target===this)closeModal()">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<script>
+const OMAN = {"مسقط": {"en": "Muscat", "descAr": "العاصمة العُمانية وتضم قلاع الجلالي والميراني وسوق مطرح وميناء السلطان قابوس.", "descEn": "The capital of Oman, home to Al Jalali and Al Mirani forts, Muttrah Souq, and Sultan Qaboos Port.", "historyAr": "مرفأ بحري وتجاري عريق يربط عُمان بالعالم عبر قرون.", "historyEn": "A historic maritime and trading hub connecting Oman to the world for centuries.", "landmarksAr": "قصر العلم، دار الأوبرا السلطانية، سوق مطرح، جامع السلطان قابوس الأكبر.", "landmarksEn": "Al Alam Palace, Royal Opera House, Muttrah Souq, Sultan Qaboos Grand Mosque.", "wilayas": [["مسقط", "Muscat"], ["مطرح", "Muttrah"], ["العامرات", "Al Amarat"], ["بوشر", "Bawshar"], ["السيب", "Seeb"], ["قريات", "Qurayyat"]]}, "الداخلية": {"en": "Ad Dakhiliyah", "descAr": "قلب عُمان التاريخي وموطن القلاع والحصون والأفلاج والمدرجات الجبلية.", "descEn": "The historic heart of Oman, famed for forts, aflaj irrigation, and mountain terraces.", "historyAr": "عاصمة تاريخية لعُمان في فترات متعددة ومهد العلم والفقه.", "historyEn": "A historic capital during several eras and a cradle of Omani scholarship.", "landmarksAr": "قلعة نزوى، قلعة بهلاء، حصن جبرين، الجبل الأخضر، جبل شمس.", "landmarksEn": "Nizwa Fort, Bahla Fort, Jabreen Castle, Jabal Akhdar, Jabal Shams.", "wilayas": [["نزوى", "Nizwa"], ["بهلاء", "Bahla"], ["منح", "Manah"], ["الحمراء", "Al Hamra"], ["أدم", "Adam"], ["إزكي", "Izki"], ["سمائل", "Samail"], ["بدبد", "Bidbid"], ["الجبل الأخضر", "Al Jabal Al Akhdar"]]}, "شمال الشرقية": {"en": "Ash Sharqiyah North", "descAr": "تجمع بين رمال الشرقية الذهبية والأودية العذبة والواحات الزراعية.", "descEn": "Where golden Sharqiyah Sands meet freshwater wadis and historic oases.", "historyAr": "تاريخ عريق في الزراعة والتجارة والقوافل الصحراوية.", "historyEn": "A rich heritage of agriculture, markets, and desert caravan routes.", "landmarksAr": "وادي بني خالد، رمال الشرقية، حصن القابل، سوق إبراء التقليدي.", "landmarksEn": "Wadi Bani Khalid, Sharqiyah Sands, Al Qabil forts, traditional Ibra Souq.", "wilayas": [["إبراء", "Ibra"], ["المضيبي", "Al Mudhaibi"], ["بدية", "Bidiya"], ["القابل", "Al Qabil"], ["وادي بني خالد", "Wadi Bani Khalid"], ["دماء والطائيين", "Dima Wa At Taiyin"], ["سناو", "Sinaw"]]}, "جنوب الشرقية": {"en": "Ash Sharqiyah South", "descAr": "مشهورة بصناعة السفن التقليدية ومحميات السلاحف والشواطئ الساحرة.", "descEn": "Famous for traditional dhow building, turtle reserves, and coastal beauty.", "historyAr": "مركز بحري وصناعي عريق للسفن الشراعية العُمانية.", "historyEn": "A historic maritime center renowned for Omani wooden dhows.", "landmarksAr": "رأس الجنز، وادي شاب، قلعة صور، جزيرة مصيرة.", "landmarksEn": "Ras Al Jinz, Wadi Shab, Sur Forts, Masirah Island.", "wilayas": [["صور", "Sur"], ["الكامل والوافي", "Al Kamil Wal Wafi"], ["جعلان بني بو حسن", "Jalan Bani Bu Hassan"], ["جعلان بني بو علي", "Jalan Bani Bu Ali"], ["مصيرة", "Masirah"]]}, "ظفار": {"en": "Dhofar", "descAr": "جنة الخريف الاستوائي في جنوب السلطنة وطبيعتها الخضراء الخلابة.", "descEn": "Oman's southern gem famed for its lush Khareef monsoon season.", "historyAr": "موطن طريق اللبان التاريخي ومدن أثرية مدرجة ضمن التراث العالمي.", "historyEn": "Home of the historic Frankincense Trail and UNESCO archaeological sites.", "landmarksAr": "وادي دربات، عين رزات، البليد، خور روري، شاطئ المغسيل.", "landmarksEn": "Wadi Darbat, Ain Razat, Al Baleed, Khor Rori, Al Mughsail Beach.", "wilayas": [["صلالة", "Salalah"], ["طاقة", "Taqah"], ["مرباط", "Mirbat"], ["رخيوت", "Rakhyut"], ["ثمريت", "Thumrait"], ["ضلكوت", "Dhalkut"], ["المزيونة", "Al Mazyunah"], ["مقشن", "Muqshin"], ["شليم وجزر الحلانيات", "Shalim & Hallaniyat Islands"], ["سدح", "Sadah"]]}, "مسندم": {"en": "Musandam", "descAr": "أقصى شمال عُمان وتُعرف بأخوارها الجبلية الباهرة المطلة على البحر.", "descEn": "Oman's northernmost peninsula famed for dramatic mountain fjords.", "historyAr": "موقع استراتيجي عريق يطل على مضيق هرمز.", "historyEn": "A strategic maritime region overlooking the Strait of Hormuz.", "landmarksAr": "خور شم، حصن خصب، حصن بخاء، جبل حريم.", "landmarksEn": "Khor Ash Sham, Khasab Fort, Bukha Fort, Jabal Harim.", "wilayas": [["خصب", "Khasab"], ["دبا", "Dibba"], ["بخاء", "Bukha"], ["مدحاء", "Madha"]]}, "شمال الباطنة": {"en": "Al Batinah North", "descAr": "سهل ساحلي خصب وميناء تجاري وصناعي رئيسي على بحر عُمان.", "descEn": "A fertile coastal plain and major industrial and commercial hub.", "historyAr": "تشتهر صحار بتاريخها البحري العريق وتجارة النحاس.", "historyEn": "Sohar is celebrated for its ancient seafaring legacy and copper trade.", "landmarksAr": "قلعة صحار، سوق صحار التقليدي، حديقة صحار العامة، حصن لوى.", "landmarksEn": "Sohar Fort, Sohar Traditional Souq, Sohar Public Park, Liwa Fort.", "wilayas": [["صحار", "Sohar"], ["شناص", "Shinas"], ["لوى", "Liwa"], ["صحم", "Saham"], ["الخابورة", "Al Khaburah"], ["السويق", "Al Suwayq"]]}, "جنوب الباطنة": {"en": "Al Batinah South", "descAr": "معروفة بالعيون الكبريتية والحصون التاريخية والواحات الزراعية.", "descEn": "Known for natural hot springs, grand forts, and lush date oases.", "historyAr": "كانت الرستاق عاصمة تاريخية ومقراً مهماً في عهد اليعاربة.", "historyEn": "Rustaq served as a historic capital during the Yaruba era.", "landmarksAr": "قلعة الرستاق، عين الكسفة، حصن نخل، حصن الحزم، قلعة بركاء.", "landmarksEn": "Rustaq Fort, Ain Al Kasfah, Nakhal Fort, Al Hazm Castle, Barka Fort.", "wilayas": [["الرستاق", "Al Rustaq"], ["العوابي", "Al Awabi"], ["نخل", "Nakhal"], ["وادي المعاول", "Wadi Al Maawil"], ["بركاء", "Barka"], ["المصنعة", "Al Musanaah"]]}, "الظاهرة": {"en": "Ad Dhahirah", "descAr": "بوابة عُمان الغربية وتضم آثاراً ومقابر حجرية ضاربة في القدم.", "descEn": "Oman's western gateway, rich in ancient Bronze Age heritage.", "historyAr": "تزخر بمدافن بات والخطم والعين المدرجة في قائمة التراث العالمي.", "historyEn": "Home to the UNESCO-listed archaeological sites of Bat, Al Khutm, and Al Ayn.", "landmarksAr": "مدافن بات، حصن عبري، قلعة السليف، وادي ضم.", "landmarksEn": "Bat Tombs, Ibri Fort, Al Sulaif Castle, Wadi Dham.", "wilayas": [["عبري", "Ibri"], ["ينقل", "Yanqul"], ["ضنك", "Dhank"]]}, "البريمي": {"en": "Al Buraimi", "descAr": "واحة حدودية تجمع بين الأصالة والأسواق التراثية والحصون.", "descEn": "A border oasis blending heritage forts with lively traditional markets.", "historyAr": "معبر تجاري تاريخي مهم في شمال غرب السلطنة.", "historyEn": "An important historic crossroads in northwestern Oman.", "landmarksAr": "حصن الخندق، حصن الحلة، منتزه واحة البريمي.", "landmarksEn": "Al Khandaq Fort, Al Hilla Fort, Buraimi Oasis Park.", "wilayas": [["البريمي", "Al Buraimi"], ["محضة", "Mahdah"], ["السنينة", "Al Sunaynah"]]}, "الوسطى": {"en": "Al Wusta", "descAr": "مساحات ساحلية وصحراوية مفتوحة وتشهد تطوراً اقتصادياً كبيراً.", "descEn": "Expansive desert and coastal plains undergoing major economic growth.", "historyAr": "تتميز بحياة البادية والغنى البحري والتنوع الحيواني الفريد.", "historyEn": "Rich in Bedouin heritage, marine life, and unique desert wildlife.", "landmarksAr": "محمية المها العربية، ميناء الدقم، بحر العرب، جزيرة محوت.", "landmarksEn": "Arabian Oryx Sanctuary, Port of Duqm, Arabian Sea coast, Mahout Island.", "wilayas": [["هيماء", "Haima"], ["محوت", "Mahout"], ["الدقم", "Duqm"], ["الجازر", "Al Jazer"]]}};
+const WILAYA_ALIASES = {"بخا": "بخاء", "هيما": "هيماء", "بهلا": "بهلاء", "ابرا": "إبراء", "ابراء": "إبراء", "ادم": "أدم", "ازكي": "إزكي", "جعلان بني بوحسن": "جعلان بني بو حسن", "جعلان بني بوعلي": "جعلان بني بو علي", "دما والطائيين": "دماء والطائيين", "دماء الطائيين": "دماء والطائيين", "شليم": "شليم وجزر الحلانيات", "جزر الحلانيات": "شليم وجزر الحلانيات", "الجبل الاخضر": "الجبل الأخضر"};
+const QUESTIONS = {"places": [["ما الولاية المعروفة بقلعتها الدائرية التاريخية وسوقها التقليدي؟", ["نزوى", "صور", "خصب", "صلالة"], 0], ["في أي محافظة تقع قلعة بهلاء المدرجة ضمن التراث العالمي؟", ["الداخلية", "ظفار", "مسندم", "مسقط"], 0], ["أي ولاية تشتهر بمحمية السلاحف في رأس الجنز؟", ["صور", "عبري", "بدبد", "شناص"], 0], ["في أي ولاية يقع جبل شمس أعلى قمة في عُمان؟", ["الحمراء", "مرباط", "الدقم", "مدحاء"], 0], ["في أي محافظة تقع ولاية خصب؟", ["مسندم", "ظفار", "الوسطى", "البريمي"], 0], ["ما الولاية التي يقع فيها حصن جبرين الشهير؟", ["بهلاء", "الرستاق", "صحار", "سمائل"], 0], ["في أي ولاية تقع عين رزات وشاطئ المغسيل؟", ["صلالة", "نزوى", "إبراء", "المضيبي"], 0], ["في أي ولاية يقع وادي دربات بمحافظة ظفار؟", ["طاقة", "صلالة", "مقشن", "ثمريت"], 0], ["في أي محافظة تقع رمال الشرقية وولاية القابل؟", ["شمال الشرقية", "جنوب الشرقية", "الظاهرة", "الداخلية"], 0], ["ما الولاية التي تشتهر بسوقها القديم وكورنيشها وميناء السلطان قابوس؟", ["مطرح", "بركاء", "العوابي", "لوى"], 0], ["في أي محافظة يقع وادي بني خالد؟", ["شمال الشرقية", "جنوب الباطنة", "مسندم", "الوسطى"], 0], ["في أي محافظة تقع ولاية سناو؟", ["شمال الشرقية", "الداخلية", "الظاهرة", "الوسطى"], 0]], "quiz": [["ما عاصمة سلطنة عُمان؟", ["مسقط", "نزوى", "صلالة", "صحار"], 0], ["ما العملة الرسمية في سلطنة عُمان؟", ["الريال العُماني", "الدرهم", "الدينار", "الريال السعودي"], 0], ["كم عدد محافظات سلطنة عُمان؟", ["11", "9", "10", "12"], 0], ["كم عدد ولايات سلطنة عُمان؟", ["63", "61", "58", "65"], 0], ["ما البحر الذي تطل عليه محافظة ظفار؟", ["بحر العرب", "البحر الأحمر", "الخليج العربي", "البحر المتوسط"], 0], ["ما أعلى قمة جبلية في عُمان؟", ["جبل شمس", "الجبل الأخضر", "جبل سمحان", "جبل القمر"], 0], ["ما نظام الري التقليدي المدرج في التراث العالمي بعُمان؟", ["الأفلاج", "القنوات الحديثة", "السدود الجوفية", "الآبار الارتوازية"], 0], ["في أي شهر يبلغ موسم خريف صلالة ذروته عادةً؟", ["أغسطس", "يناير", "مايو", "ديسمبر"], 0], ["ما المحافظة التي تضم ولاية الدقم وميناءها الاستراتيجي؟", ["الوسطى", "ظفار", "الظاهرة", "مسقط"], 0], ["ما المركز الإداري لمحافظة شمال الشرقية؟", ["إبراء", "القابل", "بدية", "سناو"], 0]], "truefalse": [["تقع ولاية خصب في محافظة مسندم.", ["صح", "خطأ"], 0], ["عدد محافظات سلطنة عُمان 10 محافظات.", ["صح", "خطأ"], 1], ["يُعدّ جبل شمس جزءاً من سلسلة جبال الحجر.", ["صح", "خطأ"], 0], ["تقع جزيرة مصيرة في محافظة جنوب الشرقية.", ["صح", "خطأ"], 0], ["تتبع ولاية بدبد محافظة الداخلية.", ["صح", "خطأ"], 0], ["تقع ولاية عبري في محافظة البريمي.", ["صح", "خطأ"], 1], ["تقع ولاية الجبل الأخضر في محافظة الداخلية.", ["صح", "خطأ"], 0], ["تقع ولاية سناو في محافظة شمال الشرقية.", ["صح", "خطأ"], 0], ["تقع ولاية هيماء في محافظة الوسطى.", ["صح", "خطأ"], 0], ["تقع ولاية صحار في محافظة شمال الباطنة.", ["صح", "خطأ"], 0]], "riddles": [["ما الشيء الذي تراه في الليل ثلاث مرات وفي النهار مرة واحدة؟", ["حرف اللام", "القمر", "النجم", "الظل"], 0], ["ما الشيء الذي له أسنان ولا يعض؟", ["المشط", "السيف", "السكين", "القلم"], 0], ["كلما أخذت منه كبر، ما هو؟", ["الحفرة", "البحر", "الجبل", "الكتاب"], 0], ["شيء يجري بلا أرجل، ما هو؟", ["الماء", "الحجر", "الجبل", "الباب"], 0], ["ما البيت الذي لا يوجد فيه أبواب ولا نوافذ؟", ["بيت الشعر", "القلعة", "الكهف", "الخيمة"], 0], ["يقرصك دون أن تراه، ما هو؟", ["الجوع", "النمل", "البرد الخفيف", "الضوء"], 0], ["له عين واحدة ولكنه لا يرى، ما هو؟", ["الإبرة", "القلم", "المرآة", "الساعة"], 0], ["ما الشيء الذي يكسر بمجرد أن تنطق اسمه؟", ["الصمت", "الزجاج", "الورق", "الجليد"], 0]], "logic": [["ما الرقم التالي في المتسلسلة: 2، 6، 12، 20، ...؟", ["30", "28", "24", "32"], 0], ["إذا كان 3 عمال يبنون جداراً في 6 ساعات، فكم ساعة يحتاج 6 عمال بنفس السرعة؟", ["3 ساعات", "6 ساعات", "12 ساعة", "ساعتان"], 0], ["ما الرقم الناقص: 5، 10، 20، 40، ...؟", ["80", "60", "75", "100"], 0], ["إذا سبقت الشخص الذي في المركز الثاني في سباق، فأنت الآن في المركز:", ["الثاني", "الأول", "الثالث", "الرابع"], 0], ["كم مثلثاً في مربع مقسوم بقطر واحد؟", ["2", "4", "3", "1"], 0], ["عدد إذا ضربته في نفسه وأضفت 5 كان الناتج 30، ما هو؟", ["5", "6", "4", "7"], 0], ["ما الرقم التالي: 1، 1، 2، 3، 5، 8، ...؟", ["13", "11", "12", "15"], 0], ["سعر دفتر وقلم 1.100 ريال، والدفتر أغلى من القلم بريال واحد. كم سعر القلم؟", ["50 بيسة", "100 بيسة", "150 بيسة", "200 بيسة"], 0]]};
+
+const GAMES = [
+  { id:"places", icon:"🏰", ar:"تخمين الأماكن العُمانية", en:"Oman Landmarks", descAr:"12 سؤالاً عن الولايات والقلاع والأودية والمعالم العُمانية.", descEn:"12 questions on Omani wilayas, forts, wadis, and landmarks." },
+  { id:"quiz", icon:"🧠", ar:"أسئلة عامة", en:"General Quiz", descAr:"10 أسئلة متنوعة في جغرافيا وثقافة وتاريخ عُمان.", descEn:"10 questions across Oman's geography, culture, and history." },
+  { id:"truefalse", icon:"⚖️", ar:"صح أو خطأ", en:"True or False", descAr:"10 عبارات سريعة لاختبار دقة معلوماتك عن السلطنة.", descEn:"10 fast-paced fact checks about the Sultanate." },
+  { id:"xo", icon:"❌⭕", ar:"XO (ذكاء اصطناعي / محلي / أونلاين)", en:"XO (AI / Local / Online)", descAr:"العب XO ضد الذكاء الاصطناعي بـ 3 مستويات، أو مع صديق على نفس الجهاز أو أونلاين.", descEn:"Play XO vs AI (3 levels), local pass-and-play, or live online." },
+  { id:"riddles", icon:"💡", ar:"ألغاز وكلمات", en:"Riddles & Words", descAr:"8 ألغاز عربية ذكية وممتعة تنشّط التفكير.", descEn:"8 clever Arabic riddles to sharpen your mind." },
+  { id:"logic", icon:"🔢", ar:"تحديات ذكاء", en:"Logic Challenges", descAr:"8 مسائل منطقية ومتسلسلات رقمية سريعة.", descEn:"8 quick logic puzzles and number sequences." }
+];
+
+const BADGES = {
+  first_win: { ar:"🥇 أول فوز", en:"🥇 First Win" },
+  five_wins: { ar:"🏆 5 انتصارات", en:"🏆 5 Wins" },
+  veteran: { ar:"🎮 10 مباريات", en:"🎮 10 Games" },
+  points_50: { ar:"⭐ 50 نقطة", en:"⭐ 50 Points" },
+  oman_explorer: { ar:"🧭 مستكشف عُمان", en:"🧭 Oman Explorer" }
+};
+
+const WIN_LINES = [
+  [0,1,2],[3,4,5],[6,7,8],
+  [0,3,6],[1,4,7],[2,5,8],
+  [0,4,8],[2,4,6]
+];
+
+function esc(s){
+  return String(s ?? "")
+    .replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;")
+    .replace(/'/g,"&#39;");
+}
+
+function normalizeArabic(s){
+  return String(s || "")
+    .trim()
+    .toLowerCase()
+    .replace(/[\u064B-\u065F\u0670]/g,"")
+    .replace(/[أإآ]/g,"ا")
+    .replace(/ة/g,"ه")
+    .replace(/ى/g,"ي")
+    .replace(/\s+/g," ");
+}
+
+function resolveWilaya(gov, wil){
+  const g = String(gov || "").trim();
+  let w = String(wil || "").trim();
+  if (WILAYA_ALIASES[w]) w = WILAYA_ALIASES[w];
+  const entry = Object.prototype.hasOwnProperty.call(OMAN, g) ? OMAN[g] : null;
+  if (!entry) return null;
+  const target = normalizeArabic(w);
+  const found = entry.wilayas.find(([ar, en]) => ar === w || normalizeArabic(ar) === target || en.toLowerCase() === w.toLowerCase());
+  return found ? { governorate: g, wilaya: found[0], wilayaEn: found[1] } : null;
+}
+
+const ALL_WILAYAS = [];
+Object.entries(OMAN).forEach(([gov, info]) => {
+  info.wilayas.forEach(([ar, en]) => {
+    ALL_WILAYAS.push({
+      gov,
+      govEn: info.en,
+      ar,
+      en,
+      searchKey: normalizeArabic(ar + " " + gov) + " " + en.toLowerCase() + " " + info.en.toLowerCase()
+    });
+  });
+});
+
+function todayKey(){
+  const d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+}
+
+function safeParse(raw, fallback){
+  try { return raw ? JSON.parse(raw) : fallback; } catch { return fallback; }
+}
+
+// --- State ---
+let lang = localStorage.getItem("wayn_lang") === "en" ? "en" : "ar";
+let socket = null;
+let serverOnline = false;
+let myProfile = safeParse(localStorage.getItem("wayn_profile"), null);
+let myToken = localStorage.getItem("wayn_token") || "";
+let localStats = safeParse(localStorage.getItem("wayn_local_stats_v13"), {
+  points: 0, wins: 0, losses: 0, games: 0, badges: [], history: [], lastDaily: "",
+  xoScores: { human: 0, draw: 0, ai: 0, p1: 0, p2: 0, ldraw: 0 }
+});
+let currentRoom = null;
+let currentGameType = null;
+let activeArenaMode = null; // 'solo' | 'xo-ai' | 'xo-local' | 'queue' | 'online'
+let soloState = null;
+let xoState = null;
+let xoAiTimer = null;
+let pendingInviteRoom = new URLSearchParams(location.search).get("room") || "";
+let leaderboardData = { players:[], wilayas:[], governorates:[], weeklyWilayas:[], matches:0, onlineCount:0, weeklyCup:null };
+let onlinePlayersCache = [];
+let activeRankTab = "players";
+let selectedWilayaKey = "";
+
+// --- Helpers ---
+function t(ar, en){ return lang === "ar" ? ar : en; }
+function gameName(id){
+  if (id === "daily") return t("التحدي اليومي", "Daily Challenge");
+  if (id === "xo-ai") return t("XO ضد الذكاء الاصطناعي", "XO vs AI");
+  if (id === "xo-local") return t("XO محلي (لاعبان)", "XO Local (2P)");
+  const g = GAMES.find(x => x.id === id);
+  return g ? (lang === "ar" ? g.ar : g.en) : id;
+}
+function wilayaDisplay(arName, govName){
+  const item = ALL_WILAYAS.find(x => x.ar === arName && (!govName || x.gov === govName));
+  if (!item) return arName || "";
+  return lang === "ar" ? item.ar : item.en;
+}
+function govDisplay(govAr){
+  return lang === "ar" ? govAr : (OMAN[govAr]?.en || govAr);
+}
+function badgeLabel(code){
+  const b = BADGES[code];
+  return b ? (lang === "ar" ? b.ar : b.en) : code;
+}
+function toast(msg){
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.remove("hidden");
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => el.classList.add("hidden"), 3400);
+}
+function scrollToId(id){
+  document.getElementById(id)?.scrollIntoView({ behavior:"smooth", block:"start" });
+}
+function saveLocalStats(){
+  localStorage.setItem("wayn_local_stats_v13", JSON.stringify(localStats));
+}
+function awardLocalBadges(st){
+  if (!Array.isArray(st.badges)) st.badges = [];
+  const add = (c) => { if (!st.badges.includes(c)) st.badges.push(c); };
+  if (st.wins >= 1) add("first_win");
+  if (st.wins >= 5) add("five_wins");
+  if (st.games >= 10) add("veteran");
+  if (st.points >= 50) add("points_50");
+  if (st.points >= 150) add("oman_explorer");
+}
+function recordLocalMatch(gameType, opponent, outcome, pts){
+  localStats.games = (localStats.games || 0) + 1;
+  if (outcome === "win") localStats.wins = (localStats.wins || 0) + 1;
+  else if (outcome === "loss") localStats.losses = (localStats.losses || 0) + 1;
+  localStats.points = (localStats.points || 0) + pts;
+  awardLocalBadges(localStats);
+  if (!Array.isArray(localStats.history)) localStats.history = [];
+  localStats.history.unshift({ at: Date.now(), gameType, opponent, outcome, points: pts });
+  if (localStats.history.length > 30) localStats.history.length = 30;
+  saveLocalStats();
+  if (!serverOnline) {
+    updateProfileUI();
+    renderRankTab();
+    document.getElementById("statMatches").textContent = localStats.games;
+  }
+}
+
+// --- Connection Mode ---
+function setConnectionMode(mode){
+  serverOnline = (mode === "online");
+  const pill = document.getElementById("connPill");
+  const txt = document.getElementById("connText");
+  const note = document.getElementById("onlineModeNote");
+  if (mode === "online") {
+    pill.className = "conn-pill online";
+    txt.textContent = t("متصل أونلاين", "Online");
+    note.className = "mode-note ok";
+    note.textContent = t("الخادم متصل وجاهز للعب الجماعي والمنافسات المباشرة.", "Connected to server and ready for live multiplayer.");
+  } else {
+    pill.className = "conn-pill local";
+    txt.textContent = t("وضع محلي", "Local Mode");
+    note.className = "mode-note";
+    note.textContent = t(
+      "تعمل الآن في الوضع المحلي (بدون خادم). الألعاب الفردية، XO ضد الذكاء الاصطناعي، وبحث الولايات الـ 63 تعمل بالكامل! لتفعيل اللعب أونلاين شغّل start.bat أو npm start.",
+      "Running in Local Mode (no server). Solo games, XO vs AI, and 63-wilaya search all work offline! Run start.bat or npm start for online multiplayer."
+    );
+    document.getElementById("statOnline").textContent = t("محلي", "Local");
+    document.getElementById("statMatches").textContent = localStats.games || 0;
+    document.getElementById("statCup").textContent = "—";
+    renderOnlineList();
+  }
+}
+
+// --- Language ---
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  document.getElementById("langBtn").textContent = lang === "ar" ? "EN" : "عربي";
+  document.querySelectorAll("[data-ar]").forEach(el => {
+    el.textContent = el.dataset[lang];
+  });
+  document.getElementById("playerName").placeholder = t("اسم اللاعب", "Player Name");
+  document.getElementById("wilayaSearch").placeholder = t(
+    "ابحث عن ولاية أو محافظة (مثال: نزوى، القابل، بخا، Duqm، صلالة)...",
+    "Search wilaya or governorate (e.g. Nizwa, Al Qabil, Duqm, Salalah)..."
+  );
+  setConnectionMode(serverOnline ? "online" : "local");
+  initGovs(true);
+  populateOnlineSelect();
+  renderGames();
+  renderWilayaSearch();
+  updateProfileUI();
+  renderOnlineList();
+  renderRankTab();
+  if (activeArenaMode === "solo" && soloState) renderSoloView();
+  if ((activeArenaMode === "xo-ai" || activeArenaMode === "xo-local") && xoState) renderXOView();
+}
+function toggleLang(){
+  lang = lang === "ar" ? "en" : "ar";
+  localStorage.setItem("wayn_lang", lang);
+  applyLang();
+}
+
+// --- Governorates & Selects ---
+function initGovs(preserve){
+  const g = document.getElementById("govSelect");
+  const prevGov = preserve ? g.value : (myProfile?.governorate || "");
+  const prevWil = preserve ? document.getElementById("wilayaSelect").value : (myProfile?.wilaya || "");
+  g.innerHTML = Object.keys(OMAN).map(k => `<option value="${esc(k)}">${esc(govDisplay(k))}</option>`).join("");
+  if (prevGov && Object.prototype.hasOwnProperty.call(OMAN, prevGov)) g.value = prevGov;
+  populateWilayas(prevWil);
+  if (!preserve && myProfile?.name) {
+    document.getElementById("playerName").value = myProfile.name;
+  }
+
+  const fg = document.getElementById("encGovFilter");
+  const prevFilter = preserve ? fg.value : "";
+  fg.innerHTML = `<option value="">${esc(t("كل المحافظات (11 — 63 ولاية)","All Governorates (11 — 63 Wilayats)"))}</option>` +
+    Object.entries(OMAN).map(([k, v]) => `<option value="${esc(k)}">${esc(govDisplay(k))} (${v.wilayas.length})</option>`).join("");
+  fg.value = prevFilter;
+}
+function populateWilayas(preferred){
+  const gov = document.getElementById("govSelect").value;
+  const w = document.getElementById("wilayaSelect");
+  const list = OMAN[gov]?.wilayas || [];
+  w.innerHTML = list.map(([ar, en]) => `<option value="${esc(ar)}">${esc(lang === "ar" ? ar : en)}</option>`).join("");
+  if (preferred && list.some(([ar]) => ar === preferred)) w.value = preferred;
+}
+function populateOnlineSelect(){
+  const sel = document.getElementById("onlineGameType");
+  const prev = sel.value || "places";
+  sel.innerHTML = GAMES.map(g => `<option value="${esc(g.id)}">${esc(lang === "ar" ? g.ar : g.en)}</option>`).join("");
+  sel.value = prev;
+}
+
+// --- Games Grid ---
+function renderGames(){
+  const g = document.getElementById("gamesGrid");
+  g.innerHTML = GAMES.map(x => {
+    const btns = x.id === "xo"
+      ? `<button onclick="openXO('ai')">${esc(t("ضد الذكاء","vs AI"))}</button>
+         <button class="secondary" onclick="openXO('local')">${esc(t("لاعبان","2 Players"))}</button>
+         <button class="secondary" onclick="quickOnline('xo')">${esc(t("أونلاين","Online"))}</button>`
+      : `<button onclick="startSolo('${esc(x.id)}',false)">${esc(t("لعب فردي","Play Solo"))}</button>
+         <button class="secondary" onclick="quickOnline('${esc(x.id)}')">${esc(t("أونلاين","Online"))}</button>`;
+    return `<div class="card">
+      <div class="emoji">${x.icon}</div>
+      <h3>${esc(lang === "ar" ? x.ar : x.en)}</h3>
+      <p>${esc(lang === "ar" ? x.descAr : x.descEn)}</p>
+      <div class="actions" style="margin-top:8px">${btns}</div>
+    </div>`;
+  }).join("");
+}
+
+// --- Quick Search (63 Wilayats) & Encyclopedia ---
+function focusWilayaSearch(){
+  scrollToId("encyclopedia");
+  setTimeout(() => document.getElementById("wilayaSearch")?.focus(), 250);
+}
+function clearWilayaSearch(){
+  document.getElementById("wilayaSearch").value = "";
+  document.getElementById("encGovFilter").value = "";
+  selectedWilayaKey = "";
+  document.getElementById("wilayaDetail").classList.add("hidden");
+  renderWilayaSearch();
+}
+function renderWilayaSearch(){
+  const qRaw = document.getElementById("wilayaSearch").value.trim();
+  const govFilter = document.getElementById("encGovFilter").value;
+  let qAlias = qRaw;
+  if (WILAYA_ALIASES[qRaw]) qAlias = WILAYA_ALIASES[qRaw];
+  const qNorm = normalizeArabic(qAlias);
+  const qRawNorm = normalizeArabic(qRaw);
+
+  const matches = ALL_WILAYAS.filter(item => {
+    if (govFilter && item.gov !== govFilter) return false;
+    if (!qRaw) return true;
+    return item.searchKey.includes(qNorm) || item.searchKey.includes(qRawNorm) || item.en.toLowerCase().includes(qRaw.toLowerCase());
+  });
+
+  document.getElementById("wilayaSearchCount").textContent = t(
+    `عرض ${matches.length} ولاية من أصل ${ALL_WILAYAS.length}`,
+    `Showing ${matches.length} of ${ALL_WILAYAS.length} wilayats`
+  );
+
+  const chipsEl = document.getElementById("wilayaChips");
+  if (!matches.length) {
+    chipsEl.innerHTML = `<span class="muted">${esc(t("لا توجد ولاية مطابقة لبحثك.","No matching wilaya found."))}</span>`;
+  } else {
+    chipsEl.innerHTML = matches.map(m => {
+      const key = m.gov + "||" + m.ar;
+      const isAct = key === selectedWilayaKey;
+      const mainLabel = lang === "ar" ? m.ar : m.en;
+      const subLabel = lang === "ar" ? m.gov : m.govEn;
+      return `<button type="button" class="w-chip${isAct ? " active" : ""}" data-gov="${esc(m.gov)}" data-wil="${esc(m.ar)}">${esc(mainLabel)} <small>• ${esc(subLabel)}</small></button>`;
+    }).join("");
+  }
+
+  renderEncyclopedia(govFilter, qRaw, matches);
+}
+function showWilayaDetail(gov, wil){
+  const info = OMAN[gov];
+  if (!info) return;
+  const pair = info.wilayas.find(([ar]) => ar === wil);
+  if (!pair) return;
+  selectedWilayaKey = gov + "||" + wil;
+  const [ar, en] = pair;
+  const det = document.getElementById("wilayaDetail");
+  det.classList.remove("hidden");
+  det.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+      <div>
+        <h3 style="margin:0;color:var(--gold)">📍 ${esc(t("ولاية " + ar, en + " Wilaya"))} <span class="muted" style="font-size:.9rem">(${esc(lang === "ar" ? en : ar)})</span></h3>
+        <div class="muted" style="margin:4px 0 8px"><strong>${esc(t("المحافظة:","Governorate:"))}</strong> ${esc(govDisplay(gov))}</div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="sm" id="pickWilayaBtn">${esc(t("اختيارها كولايتي","Set as my wilaya"))}</button>
+        <button class="secondary sm" onclick="startSolo('places',false)">${esc(t("تحدَّ نفسك بالأماكن","Quiz on Landmarks"))}</button>
+      </div>
+    </div>
+    <p style="margin:6px 0">${esc(lang === "ar" ? info.descAr : info.descEn)}</p>
+    <div style="font-size:.9rem"><strong>${esc(t("أبرز المعالم:","Highlights:"))}</strong> ${esc(lang === "ar" ? info.landmarksAr : info.landmarksEn)}</div>
+  `;
+  document.getElementById("pickWilayaBtn").onclick = () => {
+    document.getElementById("govSelect").value = gov;
+    populateWilayas(wil);
+    scrollToId("registerBox");
+    toast(t(`تم اختيار ولاية ${wil} (${gov}) — اضغط حفظ ودخول.`, `Selected ${en} (${info.en}) — click Save & Enter.`));
+  };
+  document.querySelectorAll("#wilayaChips .w-chip").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.gov === gov && btn.dataset.wil === wil);
+  });
+}
+function renderEncyclopedia(govFilter, qRaw, matches){
+  const e = document.getElementById("encGrid");
+  const matchedGovs = new Set((matches || ALL_WILAYAS).map(m => m.gov));
+  const entries = Object.entries(OMAN).filter(([gov]) => {
+    if (govFilter && gov !== govFilter) return false;
+    if (qRaw && !matchedGovs.has(gov)) return false;
+    return true;
+  });
+  if (!entries.length) {
+    e.innerHTML = `<div class="card muted">${esc(t("لا توجد محافظات مطابقة.","No matching governorates."))}</div>`;
+    return;
+  }
+  const matchedSet = new Set((matches || []).map(m => m.gov + "||" + m.ar));
+  e.innerHTML = entries.map(([name, info]) => `
+    <div class="card">
+      <h3>🏛️ ${esc(lang === "ar" ? name : info.en)} <span class="muted" style="font-size:.85rem">(${esc(lang === "ar" ? info.en : name)})</span></h3>
+      <p>${esc(lang === "ar" ? info.descAr : info.descEn)}</p>
+      <div style="font-size:.9rem;margin-bottom:6px"><strong>${esc(t("التاريخ:","History:"))}</strong> ${esc(lang === "ar" ? info.historyAr : info.historyEn)}</div>
+      <div style="font-size:.9rem;margin-bottom:10px"><strong>${esc(t("أبرز المعالم:","Landmarks:"))}</strong> ${esc(lang === "ar" ? info.landmarksAr : info.landmarksEn)}</div>
+      <div>${info.wilayas.map(([ar, en]) => {
+        const hit = qRaw && matchedSet.has(name + "||" + ar);
+        return `<span class="tag clickable${hit ? " active" : ""}" data-gov="${esc(name)}" data-wil="${esc(ar)}">${esc(lang === "ar" ? ar : en)}</span>`;
+      }).join("")}</div>
+    </div>
+  `).join("");
+}
+
+// --- Profile & Registration ---
+function saveProfile(){
+  const name = document.getElementById("playerName").value.trim();
+  const governorate = document.getElementById("govSelect").value;
+  const wilaya = document.getElementById("wilayaSelect").value;
+  if (name.length < 2) return toast(t("اكتب اسماً من حرفين على الأقل.","Enter a name with at least 2 characters."));
+  const resolved = resolveWilaya(governorate, wilaya);
+  if (!resolved) return toast(t("اختر محافظة وولاية صحيحة.","Select a valid governorate and wilaya."));
+
+  if (serverOnline && socket?.connected) {
+    socket.emit("register", {
+      id: myProfile?.id || "",
+      name,
+      governorate: resolved.governorate,
+      wilaya: resolved.wilaya,
+      token: myToken
+    });
+  } else {
+    myProfile = {
+      id: myProfile?.id || "",
+      name,
+      governorate: resolved.governorate,
+      wilaya: resolved.wilaya,
+      local: true
+    };
+    localStorage.setItem("wayn_profile", JSON.stringify(myProfile));
+    updateProfileUI();
+    renderRankTab();
+    toast(t("تم حفظ ملفك محلياً بنجاح!","Profile saved locally!"));
+  }
+}
+function logoutProfile(){
+  myProfile = null;
+  myToken = "";
+  localStorage.removeItem("wayn_profile");
+  localStorage.removeItem("wayn_token");
+  document.getElementById("playerName").value = "";
+  document.getElementById("profileInfo").textContent = "";
+  document.getElementById("myBadges").textContent = "";
+  document.getElementById("logoutBtn").classList.add("hidden");
+  toast(t("تم مسح الجلسة. يمكنك إدخال اسم جديد.","Session cleared. Enter a new name."));
+  renderRankTab();
+}
+function updateProfileUI(){
+  const infoEl = document.getElementById("profileInfo");
+  const badgesEl = document.getElementById("myBadges");
+  const logoutBtn = document.getElementById("logoutBtn");
+  if (!myProfile) {
+    document.getElementById("statMyPoints").textContent = localStats.points || 0;
+    infoEl.textContent = t("لم تسجّل اسماً بعد — يمكنك اللعب محلياً فوراً أو إدخال اسمك لحفظ التقدم.", "No name saved yet — play right away or enter your name to track progress.");
+    badgesEl.innerHTML = (localStats.badges || []).map(b => `<span class="badge">${esc(badgeLabel(b))}</span>`).join("");
+    logoutBtn.classList.add("hidden");
+    return;
+  }
+  logoutBtn.classList.remove("hidden");
+  const pts = serverOnline && typeof myProfile.points === "number" ? myProfile.points : (localStats.points || 0);
+  const wins = serverOnline && typeof myProfile.wins === "number" ? myProfile.wins : (localStats.wins || 0);
+  const games = serverOnline && typeof myProfile.games === "number" ? myProfile.games : (localStats.games || 0);
+  const badges = serverOnline && Array.isArray(myProfile.badges) ? myProfile.badges : (localStats.badges || []);
+  document.getElementById("statMyPoints").textContent = pts;
+  const wTxt = wilayaDisplay(myProfile.wilaya, myProfile.governorate);
+  const gTxt = govDisplay(myProfile.governorate);
+  infoEl.innerHTML = `${esc(t("مرحباً","Welcome"))} <strong>${esc(myProfile.name)}</strong> — ${esc(wTxt)} (${esc(gTxt)}) | ${esc(t("انتصارات","Wins"))}: <strong>${wins}</strong> | ${esc(t("مباريات","Games"))}: <strong>${games}</strong>`;
+  badgesEl.innerHTML = badges.map(b => `<span class="badge">${esc(badgeLabel(b))}</span>`).join("");
+}
+
+// --- Arena Helpers ---
+function resetArenaChrome(typeLabel, statusText, opts){
+  clearTimeout(xoAiTimer);
+  const o = opts || {};
+  document.getElementById("arena").classList.remove("hidden");
+  document.getElementById("arenaType").textContent = typeLabel;
+  document.getElementById("arenaStatus").textContent = statusText;
+  document.getElementById("copyInviteBtn").classList.toggle("hidden", !o.showInvite);
+  document.getElementById("waInviteBtn").classList.toggle("hidden", !o.showInvite);
+  document.getElementById("rematchBtn").classList.toggle("hidden", !o.showRematch);
+  scrollToId("arena");
+}
+function leaveArena(){
+  clearTimeout(xoAiTimer);
+  if (serverOnline && socket?.connected && (currentRoom || activeArenaMode === "queue")) {
+    socket.emit("leaveRoom");
+  }
+  currentRoom = null;
+  currentGameType = null;
+  activeArenaMode = null;
+  soloState = null;
+  xoState = null;
+  document.getElementById("arena").classList.add("hidden");
+}
+
+// --- Solo & Daily Challenge (Full Bank from oman-data.js) ---
+function seededRand(seedStr){
+  let h = 2166136261 >>> 0;
+  for (let i = 0; i < seedStr.length; i++) {
+    h ^= seedStr.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return function(){
+    h += 0x6D2B79F5;
+    let t = h;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function shuffleWith(arr, rng){
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function buildDailyPool(){
+  const rng = seededRand("wayn-daily-" + todayKey());
+  const cats = ["places", "quiz", "truefalse", "riddles", "logic"];
+  return cats.map(cat => {
+    const list = QUESTIONS[cat] || [];
+    const pick = list[Math.floor(rng() * list.length)];
+    if (cat === "truefalse") return { q: pick[0], a: [...pick[1]], c: pick[2] };
+    const opts = shuffleWith(pick[1], rng);
+    return { q: pick[0], a: opts, c: opts.indexOf(pick[1][pick[2]]) };
+  });
+}
+function buildSoloPool(type){
+  const raw = QUESTIONS[type] || QUESTIONS.places;
+  const rng = Math.random;
+  return shuffleWith(raw, rng).map(([q, ans, c]) => {
+    if (type === "truefalse") return { q, a: [...ans], c };
+    const opts = shuffleWith(ans, rng);
+    return { q, a: opts, c: opts.indexOf(ans[c]) };
+  });
+}
+function startDaily(){
+  const doneServer = serverOnline && myProfile?.dailyDone;
+  const doneLocal = localStats.lastDaily === todayKey();
+  if (doneServer || doneLocal) {
+    return toast(t("أكملت التحدي اليومي بالفعل اليوم! عد غداً.","You already completed today's challenge! Come back tomorrow."));
+  }
+  startSolo("places", true);
+}
+function startSolo(type, isDaily){
+  if (type === "xo") return openXO("ai");
+  activeArenaMode = "solo";
+  currentRoom = null;
+  currentGameType = type;
+  const pool = isDaily ? buildDailyPool() : buildSoloPool(type);
+  soloState = { type, isDaily: !!isDaily, pool, idx: 0, score: 0, picked: -1, finished: false };
+  resetArenaChrome(isDaily ? t("التحدي اليومي","Daily Challenge") : gameName(type), "");
+  renderSoloView();
+}
+function renderSoloView(){
+  const st = soloState;
+  const body = document.getElementById("arenaBody");
+  if (!st) return;
+  if (st.finished) {
+    const earned = st.score * 2 + (st.isDaily ? 10 : 0);
+    const pct = Math.round((st.score / st.pool.length) * 100);
+    document.getElementById("arenaStatus").textContent = t("انتهى التحدي!","Challenge Complete!");
+    body.innerHTML = `
+      <div style="text-align:center;padding:14px 6px">
+        <div style="font-size:3rem">${pct >= 60 ? "🏆" : "👏"}</div>
+        <h3 style="margin:6px 0">${esc(t(`نتيجتك: ${st.score} من ${st.pool.length} (${pct}%)`,`Your score: ${st.score} / ${st.pool.length} (${pct}%)`))}</h3>
+        <p class="muted">${esc(t(`النقاط المكتسبة: +${earned} نقطة`,`Points earned: +${earned}`))}</p>
+        <div class="actions" style="justify-content:center">
+          ${!st.isDaily ? `<button onclick="startSolo('${esc(st.type)}',false)">${esc(t("العب مرة أخرى","Play Again"))}</button>` : ""}
+          <button class="secondary" onclick="leaveArena()">${esc(t("إغلاق","Close"))}</button>
+        </div>
+      </div>
+    `;
+    return;
+  }
+  const item = st.pool[st.idx];
+  const progress = Math.round(((st.idx + (st.picked >= 0 ? 1 : 0)) / st.pool.length) * 100);
+  document.getElementById("arenaStatus").textContent = t(
+    `سؤال ${st.idx + 1} من ${st.pool.length} | النقاط الصحيحة: ${st.score}`,
+    `Question ${st.idx + 1} / ${st.pool.length} | Correct: ${st.score}`
+  );
+  const ansHtml = item.a.map((a, i) => {
+    let cls = "";
+    if (st.picked >= 0) {
+      if (i === item.c) cls = "good";
+      else if (i === st.picked) cls = "bad";
+    }
+    return `<button class="${cls}" ${st.picked >= 0 ? "disabled" : ""} onclick="handleSoloAnswer(${i})">${esc(a)}</button>`;
+  }).join("");
+  let fb = "";
+  if (st.picked >= 0) {
+    const ok = st.picked === item.c;
+    fb = `<div class="feedback-box ${ok ? "good" : "bad"}">${
+      ok ? esc(t("✅ إجابة صحيحة! أحسنت.","✅ Correct!")) : esc(t("❌ إجابة غير صحيحة — الإجابة الصحيحة: ","❌ Incorrect — Answer: ") + item.a[item.c])
+    }</div>
+    <div class="actions"><button onclick="nextSoloQuestion()">${esc(st.idx + 1 < st.pool.length ? t("السؤال التالي","Next Question") : t("عرض النتيجة","Show Result"))}</button></div>`;
+  }
+  body.innerHTML = `
+    <div class="progress-wrap"><div class="progress-bar" style="width:${progress}%"></div></div>
+    <h3 style="margin:6px 0 4px;font-size:1.22rem">${esc(item.q)}</h3>
+    <div class="answers">${ansHtml}</div>
+    ${fb}
+  `;
+}
+function handleSoloAnswer(i){
+  if (!soloState || soloState.picked >= 0 || soloState.finished) return;
+  soloState.picked = i;
+  if (i === soloState.pool[soloState.idx].c) soloState.score++;
+  renderSoloView();
+}
+function nextSoloQuestion(){
+  if (!soloState) return;
+  soloState.idx++;
+  soloState.picked = -1;
+  if (soloState.idx >= soloState.pool.length) {
+    soloState.finished = true;
+    const earned = soloState.score * 2 + (soloState.isDaily ? 10 : 0);
+    const won = soloState.score >= Math.ceil(soloState.pool.length * 0.6);
+    if (soloState.isDaily) {
+      localStats.lastDaily = todayKey();
+      saveLocalStats();
+    }
+    recordLocalMatch(
+      soloState.isDaily ? "daily" : soloState.type,
+      soloState.isDaily ? t("التحدي اليومي","Daily Challenge") : t("فردي","Solo"),
+      won ? "win" : "draw",
+      earned
+    );
+    if (serverOnline && socket?.connected && myProfile?.id) {
+      socket.emit("soloResult", {
+        gameType: soloState.type,
+        correctCount: soloState.score,
+        totalCount: soloState.pool.length,
+        isDaily: soloState.isDaily
+      });
+    }
+  }
+  renderSoloView();
+}
+
+// --- XO Local vs AI (Minimax) & Local 2-Player ---
+function findWinLine(b){
+  for (const l of WIN_LINES) {
+    if (b[l[0]] && b[l[0]] === b[l[1]] && b[l[1]] === b[l[2]]) return l;
+  }
+  return null;
+}
+function minimax(b, isMax, aiM, huM, depth){
+  const wl = findWinLine(b);
+  if (wl) return b[wl[0]] === aiM ? 10 - depth : depth - 10;
+  if (b.every(Boolean)) return 0;
+  let best = isMax ? -Infinity : Infinity;
+  for (let i = 0; i < 9; i++) {
+    if (!b[i]) {
+      b[i] = isMax ? aiM : huM;
+      const val = minimax(b, !isMax, aiM, huM, depth + 1);
+      b[i] = "";
+      best = isMax ? Math.max(best, val) : Math.min(best, val);
+    }
+  }
+  return best;
+}
+function pickAiMove(b, aiM, huM, diff){
+  const empties = [];
+  for (let i = 0; i < 9; i++) if (!b[i]) empties.push(i);
+  if (!empties.length) return -1;
+
+  // Check winning move
+  const findImmediate = (mark) => {
+    for (const i of empties) {
+      b[i] = mark;
+      const hit = !!findWinLine(b);
+      b[i] = "";
+      if (hit) return i;
+    }
+    return -1;
+  };
+
+  if (diff === "easy") {
+    if (Math.random() < 0.25) {
+      const w = findImmediate(aiM);
+      if (w >= 0) return w;
+      const blk = findImmediate(huM);
+      if (blk >= 0) return blk;
+    }
+    return empties[Math.floor(Math.random() * empties.length)];
+  }
+  if (diff === "medium") {
+    const w = findImmediate(aiM);
+    if (w >= 0) return w;
+    if (Math.random() < 0.78) {
+      const blk = findImmediate(huM);
+      if (blk >= 0) return blk;
+    }
+    if (!b[4] && Math.random() < 0.7) return 4;
+    const corners = [0,2,6,8].filter(i => !b[i]);
+    if (corners.length && Math.random() < 0.6) return corners[Math.floor(Math.random() * corners.length)];
+    return empties[Math.floor(Math.random() * empties.length)];
+  }
+  // hard: unbeatable Minimax
+  let bestScore = -Infinity;
+  let bestMoves = [];
+  for (const i of empties) {
+    b[i] = aiM;
+    const sc = minimax(b, false, aiM, huM, 0);
+    b[i] = "";
+    if (sc > bestScore) { bestScore = sc; bestMoves = [i]; }
+    else if (sc === bestScore) bestMoves.push(i);
+  }
+  return bestMoves[Math.floor(Math.random() * bestMoves.length)];
+}
+
+function openXO(mode, diff, humanMark){
+  if (mode === "online") return quickOnline("xo");
+  clearTimeout(xoAiTimer);
+  currentRoom = null;
+  currentGameType = "xo";
+  activeArenaMode = mode === "local" ? "xo-local" : "xo-ai";
+  const prevDiff = xoState?.difficulty || "hard";
+  const prevMark = xoState?.humanMark || "X";
+  const d = diff || prevDiff;
+  const hm = humanMark || prevMark;
+  const am = hm === "X" ? "O" : "X";
+  xoState = {
+    mode: activeArenaMode,
+    board: Array(9).fill(""),
+    winLine: null,
+    winner: null, // 'X' | 'O' | 'draw' | null
+    turn: "X",
+    difficulty: d,
+    humanMark: hm,
+    aiMark: am,
+    aiThinking: false
+  };
+  resetArenaChrome(activeArenaMode === "xo-ai" ? t("XO ضد الذكاء","XO vs AI") : t("XO محلي (لاعبان)","XO Local (2P)"), "");
+  renderXOView();
+  if (activeArenaMode === "xo-ai" && xoState.turn === xoState.aiMark) {
+    triggerAiTurn();
+  }
+}
+function triggerAiTurn(){
+  if (!xoState || xoState.mode !== "xo-ai" || xoState.winner) return;
+  xoState.aiThinking = true;
+  renderXOView();
+  xoAiTimer = setTimeout(() => {
+    if (!xoState || xoState.mode !== "xo-ai" || xoState.winner) return;
+    const mv = pickAiMove([...xoState.board], xoState.aiMark, xoState.humanMark, xoState.difficulty);
+    xoState.aiThinking = false;
+    if (mv >= 0) applyXOMove(mv);
+  }, 320);
+}
+function handleXOCell(idx){
+  if (!xoState || xoState.winner || xoState.board[idx]) return;
+  if (xoState.mode === "xo-ai" && (xoState.turn !== xoState.humanMark || xoState.aiThinking)) return;
+  applyXOMove(idx);
+  if (xoState.mode === "xo-ai" && !xoState.winner && xoState.turn === xoState.aiMark) {
+    triggerAiTurn();
+  }
+}
+function applyXOMove(idx){
+  const st = xoState;
+  st.board[idx] = st.turn;
+  const wl = findWinLine(st.board);
+  if (wl) {
+    st.winLine = wl;
+    st.winner = st.turn;
+    if (!localStats.xoScores) localStats.xoScores = { human:0, draw:0, ai:0, p1:0, p2:0, ldraw:0 };
+    if (st.mode === "xo-ai") {
+      const won = st.winner === st.humanMark;
+      if (won) localStats.xoScores.human = (localStats.xoScores.human || 0) + 1;
+      else localStats.xoScores.ai = (localStats.xoScores.ai || 0) + 1;
+      recordLocalMatch("xo-ai", t("الذكاء الاصطناعي","AI (" + st.difficulty + ")"), won ? "win" : "loss", won ? 5 : 1);
+    } else {
+      if (st.winner === "X") localStats.xoScores.p1 = (localStats.xoScores.p1 || 0) + 1;
+      else localStats.xoScores.p2 = (localStats.xoScores.p2 || 0) + 1;
+      saveLocalStats();
+    }
+  } else if (st.board.every(Boolean)) {
+    st.winner = "draw";
+    if (!localStats.xoScores) localStats.xoScores = { human:0, draw:0, ai:0, p1:0, p2:0, ldraw:0 };
+    if (st.mode === "xo-ai") {
+      localStats.xoScores.draw = (localStats.xoScores.draw || 0) + 1;
+      recordLocalMatch("xo-ai", t("الذكاء الاصطناعي","AI (" + st.difficulty + ")"), "draw", 2);
+    } else {
+      localStats.xoScores.ldraw = (localStats.xoScores.ldraw || 0) + 1;
+      saveLocalStats();
+    }
+  } else {
+    st.turn = st.turn === "X" ? "O" : "X";
+  }
+  renderXOView();
+}
+function renderXOView(){
+  const st = xoState;
+  if (!st) return;
+  const sc = localStats.xoScores || { human:0, draw:0, ai:0, p1:0, p2:0, ldraw:0 };
+  let statusTxt = "";
+  if (st.winner === "draw") statusTxt = t("🤝 تعادل!","🤝 Draw!");
+  else if (st.winner) {
+    if (st.mode === "xo-ai") {
+      statusTxt = st.winner === st.humanMark
+        ? t(`🏆 مبروك! فزت بعلامة ${st.winner}!`,`🏆 You win as ${st.winner}!`)
+        : t(`🤖 فاز الذكاء الاصطناعي بعلامة ${st.winner}!`,`🤖 AI wins as ${st.winner}!`);
+    } else {
+      statusTxt = t(`🏆 فاز اللاعب (${st.winner})!`,`🏆 Player ${st.winner} wins!`);
+    }
+  } else {
+    if (st.mode === "xo-ai") {
+      statusTxt = st.aiThinking
+        ? t("🤖 الذكاء الاصطناعي يفكّر...","🤖 AI is thinking...")
+        : t(`دورك (${st.humanMark})`,`Your turn (${st.humanMark})`);
+    } else {
+      statusTxt = t(`الدور الآن: ${st.turn}`,`Turn: ${st.turn}`);
+    }
+  }
+  document.getElementById("arenaStatus").textContent = statusTxt;
+
+  const isAi = st.mode === "xo-ai";
+  const controls = isAi
+    ? `<div class="xo-controls">
+         <label class="muted" style="font-size:.9rem">${esc(t("الصعوبة:","Difficulty:"))}</label>
+         <select id="xoDiff" onchange="openXO('ai',this.value,'${st.humanMark}')">
+           <option value="easy"${st.difficulty==="easy"?" selected":""}>${esc(t("سهل","Easy"))}</option>
+           <option value="medium"${st.difficulty==="medium"?" selected":""}>${esc(t("متوسط","Medium"))}</option>
+           <option value="hard"${st.difficulty==="hard"?" selected":""}>${esc(t("صعب (لا يُهزم)","Hard (Unbeatable)"))}</option>
+         </select>
+         <label class="muted" style="font-size:.9rem">${esc(t("علامتك:","You play:"))}</label>
+         <select id="xoMark" onchange="openXO('ai','${st.difficulty}',this.value)">
+           <option value="X"${st.humanMark==="X"?" selected":""}>X (${esc(t("تبدأ أولاً","First"))})</option>
+           <option value="O"${st.humanMark==="O"?" selected":""}>O (${esc(t("ثانياً","Second"))})</option>
+         </select>
+       </div>`
+    : "";
+
+  const scoreHtml = isAi
+    ? `<div class="score-strip">
+         <span class="score-chip">${esc(t("أنت","You"))}: <b>${sc.human||0}</b></span>
+         <span class="score-chip">${esc(t("تعادل","Draw"))}: <b>${sc.draw||0}</b></span>
+         <span class="score-chip teal">${esc(t("الذكاء","AI"))}: <b>${sc.ai||0}</b></span>
+       </div>`
+    : `<div class="score-strip">
+         <span class="score-chip">X: <b>${sc.p1||0}</b></span>
+         <span class="score-chip">${esc(t("تعادل","Draw"))}: <b>${sc.ldraw||0}</b></span>
+         <span class="score-chip teal">O: <b>${sc.p2||0}</b></span>
+       </div>`;
+
+  const boardHtml = st.board.map((v, i) => {
+    const cls = [
+      v === "X" ? "mark-x" : v === "O" ? "mark-o" : "",
+      st.winLine && st.winLine.includes(i) ? "win" : ""
+    ].filter(Boolean).join(" ");
+    const dis = !!v || !!st.winner || (isAi && (st.aiThinking || st.turn !== st.humanMark));
+    return `<button class="${cls}" ${dis ? "disabled" : ""} onclick="handleXOCell(${i})" aria-label="cell ${i+1}">${esc(v)}</button>`;
+  }).join("");
+
+  document.getElementById("arenaBody").innerHTML = `
+    <div class="mode-tabs">
+      <button class="${isAi?"":"secondary"} sm" onclick="openXO('ai')">${esc(t("ضد الذكاء الاصطناعي","vs AI"))}</button>
+      <button class="${!isAi?"":"secondary"} sm" onclick="openXO('local')">${esc(t("لاعبان (محلي)","Local 2P"))}</button>
+      <button class="secondary sm" onclick="quickOnline('xo')">${esc(t("أونلاين","Online"))}</button>
+    </div>
+    ${controls}
+    ${scoreHtml}
+    <div class="xo">${boardHtml}</div>
+    <div class="actions" style="justify-content:center;margin-top:8px">
+      <button onclick="openXO('${isAi?"ai":"local"}')">${esc(t("جولة جديدة","New Round"))}</button>
+    </div>
+  `;
+}
+
+// --- Online Matchmaking & Invites ---
+function ensureOnlineReady(){
+  if (!serverOnline || !socket?.connected) {
+    toast(t(
+      "أنت في الوضع المحلي. لتفعيل اللعب أونلاين شغّل الخادم عبر start.bat أو npm start.",
+      "Local Mode active. Start the server (start.bat or npm start) for online multiplayer."
+    ));
+    return false;
+  }
+  if (!myProfile?.id) {
+    scrollToId("registerBox");
+    toast(t("سجّل اسمك أولاً للعب أونلاين.","Register your name first to play online."));
+    return false;
+  }
+  return true;
+}
+function quickOnline(type){
+  document.getElementById("onlineGameType").value = type;
+  if (!ensureOnlineReady()) return;
+  matchmake();
+}
+function matchmake(){
+  if (!ensureOnlineReady()) return;
+  const gType = document.getElementById("onlineGameType").value;
+  clearTimeout(xoAiTimer);
+  activeArenaMode = "queue";
+  currentRoom = null;
+  currentGameType = gType;
+  socket.emit("matchmake", { gameType: gType });
+  resetArenaChrome(gameName(gType), t("جاري البحث...","Searching..."));
+  document.getElementById("arenaBody").innerHTML = `
+    <div class="queue-box">
+      <div class="spinner"></div>
+      <h3>${esc(t("نبحث عن منافس عشوائي...","Searching for a random opponent..."))}</h3>
+      <p class="muted">${esc(t("ستبدأ المباراة تلقائياً فور انضمام لاعب آخر.","The match will start automatically once another player joins."))}</p>
+      <button class="secondary" onclick="leaveArena()">${esc(t("إلغاء البحث","Cancel Search"))}</button>
+    </div>
+  `;
+}
+function createInvite(){
+  if (!ensureOnlineReady()) return;
+  const gType = document.getElementById("onlineGameType").value;
+  socket.emit("createInvite", { gameType: gType });
+}
+function inviteLink(){
+  return `${location.origin}/?room=${encodeURIComponent(currentRoom || "")}`;
+}
+function copyInvite(){
+  const url = inviteLink();
+  if (navigator.clipboard?.writeText) {
+    navigator.clipboard.writeText(url).then(() => toast(t("تم نسخ رابط الدعوة!","Invite link copied!"))).catch(() => prompt(t("انسخ الرابط:","Copy link:"), url));
+  } else {
+    prompt(t("انسخ الرابط:","Copy link:"), url);
+  }
+}
+function shareWhatsApp(){
+  const msg = t("أتحداك في وِين المكان؟ ادخل عبر الرابط: ","Challenge me in Wayn Al Makan! Join here: ") + inviteLink();
+  window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank", "noopener,noreferrer");
+}
+function requestRematch(){
+  if (serverOnline && socket?.connected) socket.emit("rematch");
+}
+
+function renderOnlineGameState(st){
+  if (!st) return;
+  const body = document.getElementById("arenaBody");
+  if (!st.opponent && currentRoom && document.getElementById("copyInviteBtn").classList.contains("hidden") === false && currentGameType !== "xo" && !st.question) {
+    // Waiting inside private room before second player joins
+  }
+  const waitingInvite = document.getElementById("copyInviteBtn").classList.contains("hidden") === false;
+  if (waitingInvite && currentRoom) {
+    body.innerHTML = `
+      <div class="invite-box">
+        <div class="muted">${esc(t("رمز الغرفة الخاصة","Private Room Code"))}</div>
+        <div class="invite-code">#${esc(currentRoom)}</div>
+        <p class="muted" style="margin:8px 0">${esc(t("أرسل الرابط لصديقك عبر واتساب أو انسخه. ستبدأ المباراة تلقائياً فور دخوله.","Send this link to your friend via WhatsApp or copy it. The match starts automatically."))}</p>
+        <div class="actions" style="justify-content:center;margin-top:8px">
+          <button onclick="copyInvite()">${esc(t("نسخ رابط الدعوة","Copy Invite Link"))}</button>
+          <button class="teal" onclick="shareWhatsApp()">${esc(t("إرسال واتساب","Share WhatsApp"))}</button>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  if (currentGameType === "xo") {
+    const myMark = st.you === 0 ? "X" : "O";
+    const isMyTurn = !st.done && st.turnId === st.myId;
+    const wl = Array.isArray(st.winLine) ? st.winLine : [];
+    body.innerHTML = `
+      <div class="score-strip">
+        <span class="score-chip">${esc(t("أنت","You"))}: <b style="color:${myMark==="X"?"var(--gold)":"var(--teal)"}">${myMark}</b></span>
+        <span class="score-chip teal">${esc(st.done ? t("انتهت المباراة","Match Ended") : isMyTurn ? t("دورك الآن","Your Turn") : t(`دور ${st.turnName||"المنافس"}`,`${st.turnName||"Opponent"}'s Turn`))}</span>
+      </div>
+      <div class="xo">
+        ${st.board.map((v, i) => {
+          const cls = [v === "X" ? "mark-x" : v === "O" ? "mark-o" : "", wl.includes(i) ? "win" : ""].filter(Boolean).join(" ");
+          const dis = !isMyTurn || !!v || st.done;
+          return `<button class="${cls}" ${dis ? "disabled" : ""} onclick="emitMove(${i})" aria-label="cell ${i+1}">${esc(v)}</button>`;
+        }).join("")}
+      </div>
+    `;
+    return;
+  }
+
+  if (st.question) {
+    const progress = Math.round(((st.index + (st.answered ? 1 : 0)) / (st.total || 5)) * 100);
+    const fbHtml = st.lastFeedback
+      ? `<div class="feedback-box ${st.lastFeedback.wasCorrect ? "good" : "bad"}">${
+          st.lastFeedback.wasCorrect
+            ? esc(t("✅ إجابتك السابقة كانت صحيحة!","✅ Your last answer was correct!"))
+            : esc(t("❌ الإجابة الصحيحة للسؤال السابق: ","❌ Last question's answer: ") + st.lastFeedback.correctText)
+        }</div>`
+      : "";
+    const waitHtml = st.waitingForOpponent
+      ? `<div class="feedback-box">${esc(t("تم تسجيل إجابتك — بانتظار إجابة المنافس...","Answer submitted — waiting for opponent..."))}</div>`
+      : "";
+    const ansHtml = st.question.a.map((a, i) => {
+      const picked = st.answered && st.myPickedIndex === i;
+      return `<button class="${picked ? "picked" : ""}" ${st.answered || st.done ? "disabled" : ""} onclick="emitAnswer(${i})">${esc(a)}</button>`;
+    }).join("");
+    body.innerHTML = `
+      <div class="score-strip">
+        <span class="score-chip">${esc(t("نقاطك","You"))}: <b>${st.myScore || 0}</b></span>
+        <span class="score-chip teal">${esc(t("نقاط المنافس","Opponent"))}: <b>${st.oppScore || 0}</b></span>
+        <span class="score-chip">${esc(t(`سؤال ${Math.min(st.index+1, st.total)} / ${st.total}`,`Q ${Math.min(st.index+1, st.total)} / ${st.total}`))}</span>
+      </div>
+      <div class="progress-wrap"><div class="progress-bar" style="width:${progress}%"></div></div>
+      ${fbHtml}
+      <h3 style="margin:12px 0 6px;font-size:1.2rem">${esc(st.question.q)}</h3>
+      <div class="answers">${ansHtml}</div>
+      ${waitHtml}
+    `;
+  }
+}
+function emitMove(i){
+  if (serverOnline && socket?.connected && currentRoom) socket.emit("move", { room: currentRoom, index: i });
+}
+function emitAnswer(i){
+  if (serverOnline && socket?.connected && currentRoom) socket.emit("answer", { room: currentRoom, index: i });
+}
+
+// --- Online Players List (with event delegation) ---
+function renderOnlineList(){
+  const el = document.getElementById("onlineList");
+  if (!serverOnline) {
+    el.innerHTML = `<span class="muted">${esc(t("قائمة المتصلين والأصدقاء متاحة عند تشغيل الخادم أونلاين (start.bat أو npm start).","Online players & friends appear when connected to the server."))}</span>`;
+    return;
+  }
+  if (!myProfile?.id) {
+    el.innerHTML = `<span class="muted">${esc(t("سجّل دخولك لرؤية اللاعبين المتصلين.","Login to see online players."))}</span>`;
+    return;
+  }
+  const friends = new Set(myProfile.friends || []);
+  const blocked = new Set(myProfile.blocked || []);
+  const others = onlinePlayersCache
+    .filter(p => p.id !== myProfile.id && !blocked.has(p.id))
+    .sort((a, b) => (friends.has(b.id) ? 1 : 0) - (friends.has(a.id) ? 1 : 0));
+
+  if (!others.length) {
+    el.innerHTML = `<span class="muted">${esc(t("لا يوجد لاعبون آخرون متصلون حالياً.","No other players online right now."))}</span>`;
+    return;
+  }
+  el.innerHTML = others.map(p => {
+    const isFr = friends.has(p.id);
+    return `<div class="list-row">
+      <div>
+        <strong>${esc(p.name)}</strong>
+        ${isFr ? `<span class="badge friend">★ ${esc(t("صديق","Friend"))}</span>` : ""}
+        <span class="muted">(${esc(wilayaDisplay(p.wilaya))} — ${p.points} ${esc(t("نقطة","pts"))})</span>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="sm" data-action="challenge" data-id="${esc(p.id)}" data-name="${esc(p.name)}">${esc(t("تحدٍّ","Challenge"))}</button>
+        <button class="secondary sm" data-action="friend" data-id="${esc(p.id)}">${esc(isFr ? t("إزالة صديق","Unfriend") : t("إضافة صديق","Add Friend"))}</button>
+        <button class="danger sm" data-action="block" data-id="${esc(p.id)}" data-name="${esc(p.name)}">${esc(t("حظر","Block"))}</button>
+        <button class="danger sm" data-action="report" data-id="${esc(p.id)}" data-name="${esc(p.name)}">${esc(t("إبلاغ","Report"))}</button>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+// --- Leaderboards ---
+function showRankTab(tab, btn){
+  activeRankTab = tab;
+  document.querySelectorAll("#rankTabs button").forEach(b => {
+    b.className = b === btn ? "active" : "secondary";
+  });
+  renderRankTab();
+}
+function renderRankTab(){
+  const el = document.getElementById("rankContent");
+  if (activeRankTab === "history") {
+    const h = (serverOnline && myProfile?.history) ? myProfile.history : (localStats.history || []);
+    if (!h.length) {
+      el.innerHTML = `<div class="muted">${esc(t("لا توجد مباريات مسجلة بعد.","No matches recorded yet."))}</div>`;
+      return;
+    }
+    el.innerHTML = h.map(x => {
+      const lbl = x.outcome === "win" ? t("فوز","Win") : x.outcome === "loss" ? t("خسارة","Loss") : t("تعادل","Draw");
+      const clr = x.outcome === "win" ? "var(--teal)" : x.outcome === "loss" ? "#e07878" : "var(--gold)";
+      return `<div class="list-row">
+        <span><strong>${esc(gameName(x.gameType))}</strong> <span class="muted">${esc(t("ضد","vs"))} ${esc(x.opponent)}</span></span>
+        <strong style="color:${clr}">${esc(lbl)} (+${x.points})</strong>
+      </div>`;
+    }).join("");
+    return;
+  }
+  if (!serverOnline) {
+    const wilTxt = myProfile ? wilayaDisplay(myProfile.wilaya, myProfile.governorate) : "—";
+    el.innerHTML = `<div class="muted" style="padding:8px 0">${esc(t(
+      "الترتيب العالمي بين جميع اللاعبين يعمل عند الاتصال بالخادم أونلاين. تقدمك المحلي الحالي:",
+      "Global leaderboards sync when connected to the server. Your current local progress:"
+    ))}</div>
+    <div class="list-row">
+      <span><strong>${esc(myProfile?.name || t("لاعب محلي","Local Player"))}</strong> <span class="muted">(${esc(wilTxt)})</span></span>
+      <strong>${localStats.points || 0} ${esc(t("نقطة","pts"))}</strong>
+    </div>`;
+    return;
+  }
+  const rows = leaderboardData[activeRankTab] || [];
+  if (!rows.length) {
+    el.innerHTML = `<div class="muted">${esc(t("لا توجد بيانات بعد.","No data yet."))}</div>`;
+    return;
+  }
+  el.innerHTML = rows.map((r, i) => {
+    const extra = r.wilaya ? ` <span class="muted">(${esc(wilayaDisplay(r.wilaya, r.governorate))})</span>` : "";
+    const nm = activeRankTab === "governorates" ? govDisplay(r.name)
+      : (activeRankTab === "wilayas" || activeRankTab === "weeklyWilayas") ? wilayaDisplay(r.name)
+      : r.name;
+    return `<div class="list-row">
+      <span>#${i+1} <strong>${esc(nm)}</strong>${extra}</span>
+      <strong>${r.points} ${esc(t("نقطة","pts"))}</strong>
+    </div>`;
+  }).join("");
+}
+
+// --- Modals ---
+function openModal(type, data){
+  const m = document.getElementById("modalContent");
+  if (type === "privacy") {
+    m.innerHTML = `<h2>${esc(t("سياسة الخصوصية","Privacy Policy"))}</h2>
+      <p class="muted">${esc(t(
+        "نحفظ فقط اسم العرض والمحافظة والولاية ونتائج المباريات لتشغيل الترتيب والمنافسات. لا نطلب بريداً إلكترونياً أو كلمة مرور أو أي بيانات شخصية حساسة. يُستخدم رمز أمان مشفّر (SHA-256) لمنع انتحال الاسم.",
+        "We only store display name, governorate, wilaya, and match stats for leaderboards. No email, password, or sensitive personal data is requested. A SHA-256 token protects your profile."
+      ))}</p>
+      <button onclick="closeModal()">${esc(t("إغلاق","Close"))}</button>`;
+  } else if (type === "terms") {
+    m.innerHTML = `<h2>${esc(t("شروط الاستخدام","Terms of Use"))}</h2>
+      <p class="muted">${esc(t(
+        "يُرجى اختيار اسم لائق واحترام اللاعبين الآخرين. يحق لإدارة المنصة حظر أي مستخدم ينتهك القواعد أو يحاول التلاعب بالنقاط أو إرسال بلاغات كاذبة.",
+        "Please pick a respectful name and treat other players kindly. Abuse, point manipulation, or false reports may result in a ban."
+      ))}</p>
+      <button onclick="closeModal()">${esc(t("إغلاق","Close"))}</button>`;
+  } else if (type === "challenge") {
+    m.innerHTML = `<h2>⚔️ ${esc(t("تحدٍّ مباشر!","Incoming Challenge!"))}</h2>
+      <p>${esc(t(
+        `تحدّاك اللاعب «${data.fromName}» في لعبة (${gameName(data.gameType)}). هل تقبل التحدي؟`,
+        `${data.fromName} challenged you to ${gameName(data.gameType)}. Accept?`
+      ))}</p>
+      <div class="actions">
+        <button id="accChalBtn">${esc(t("قبول وبدء اللعب","Accept & Play"))}</button>
+        <button class="secondary" id="decChalBtn">${esc(t("رفض","Decline"))}</button>
+      </div>`;
+    document.getElementById("accChalBtn").onclick = () => {
+      socket?.emit("respondChallenge", { fromId: data.fromId, accept: true, gameType: data.gameType });
+      closeModal();
+    };
+    document.getElementById("decChalBtn").onclick = () => {
+      socket?.emit("respondChallenge", { fromId: data.fromId, accept: false, gameType: data.gameType });
+      closeModal();
+    };
+  } else if (type === "block") {
+    m.innerHTML = `<h2>${esc(t("تأكيد الحظر","Confirm Block"))}</h2>
+      <p class="muted">${esc(t(`هل تريد حظر «${data.name}»؟ لن تصلك منه تحديات بعد الآن.`,`Block ${data.name}? You will no longer receive challenges from them.`))}</p>
+      <div class="actions">
+        <button class="danger" id="cfBlockBtn">${esc(t("نعم، احظر اللاعب","Yes, Block"))}</button>
+        <button class="secondary" onclick="closeModal()">${esc(t("إلغاء","Cancel"))}</button>
+      </div>`;
+    document.getElementById("cfBlockBtn").onclick = () => {
+      socket?.emit("blockPlayer", { targetId: data.id });
+      closeModal();
+    };
+  } else if (type === "report") {
+    m.innerHTML = `<h2>${esc(t("إبلاغ عن لاعب","Report Player"))}</h2>
+      <p class="muted">${esc(t(`سبب الإبلاغ عن «${data.name}»:`,`Reason for reporting ${data.name}:`))}</p>
+      <select id="repReasonSel">
+        <option value="اسم غير لائق">${esc(t("اسم غير لائق","Inappropriate name"))}</option>
+        <option value="سلوك غير لائق">${esc(t("سلوك غير لائق","Inappropriate behavior"))}</option>
+        <option value="محاولة غش">${esc(t("محاولة غش","Suspected cheating"))}</option>
+        <option value="إزعاج أو تحديات متكررة">${esc(t("إزعاج أو تحديات متكررة","Spam / harassment"))}</option>
+      </select>
+      <textarea id="repNote" rows="2" maxlength="160" placeholder="${esc(t("تفاصيل إضافية (اختياري)","Optional details"))}"></textarea>
+      <div class="actions">
+        <button class="danger" id="sendRepBtn">${esc(t("إرسال البلاغ","Submit Report"))}</button>
+        <button class="secondary" onclick="closeModal()">${esc(t("إلغاء","Cancel"))}</button>
+      </div>`;
+    document.getElementById("sendRepBtn").onclick = () => {
+      const r = document.getElementById("repReasonSel").value;
+      const n = document.getElementById("repNote").value.trim();
+      socket?.emit("reportPlayer", { targetId: data.id, reason: n ? r + " — " + n : r });
+      closeModal();
+    };
+  }
+  document.getElementById("modalBg").classList.remove("hidden");
+}
+function closeModal(){
+  document.getElementById("modalBg").classList.add("hidden");
+}
+
+// --- Event Delegation ---
+document.getElementById("wilayaChips").addEventListener("click", (ev) => {
+  const btn = ev.target.closest("[data-wil]");
+  if (btn) showWilayaDetail(btn.dataset.gov, btn.dataset.wil);
+});
+document.getElementById("encGrid").addEventListener("click", (ev) => {
+  const tag = ev.target.closest("[data-wil]");
+  if (tag) {
+    showWilayaDetail(tag.dataset.gov, tag.dataset.wil);
+    document.getElementById("wilayaDetail")?.scrollIntoView({ behavior:"smooth", block:"nearest" });
+  }
+});
+document.getElementById("onlineList").addEventListener("click", (ev) => {
+  const btn = ev.target.closest("[data-action]");
+  if (!btn || !ensureOnlineReady()) return;
+  const act = btn.dataset.action;
+  const targetId = btn.dataset.id;
+  const targetName = btn.dataset.name || "";
+  if (act === "challenge") {
+    socket.emit("challengePlayer", { targetId, gameType: document.getElementById("onlineGameType").value });
+  } else if (act === "friend") {
+    socket.emit("toggleFriend", { targetId });
+  } else if (act === "block") {
+    openModal("block", { id: targetId, name: targetName });
+  } else if (act === "report") {
+    openModal("report", { id: targetId, name: targetName });
+  }
+});
+document.addEventListener("keydown", (ev) => {
+  if (ev.key === "Escape") closeModal();
+});
+
+// --- Socket.IO Initialization (Dynamic & Graceful Offline Fallback) ---
+function initSocket(){
+  if (typeof io !== "function") {
+    setConnectionMode("local");
+    return;
+  }
+  try {
+    socket = io({ reconnectionAttempts: 5, timeout: 4500 });
+  } catch {
+    setConnectionMode("local");
+    return;
+  }
+
+  socket.on("connect", () => {
+    setConnectionMode("online");
+    if (myProfile?.name && myProfile?.governorate && myProfile?.wilaya) {
+      socket.emit("register", {
+        id: myProfile.id || "",
+        name: myProfile.name,
+        governorate: myProfile.governorate,
+        wilaya: myProfile.wilaya,
+        token: myToken
+      });
+    } else {
+      socket.emit("getLeaderboard");
+    }
+  });
+  socket.on("disconnect", () => {
+    setConnectionMode("local");
+  });
+  socket.on("connect_error", () => {
+    setConnectionMode("local");
+  });
+
+  socket.on("registered", ({ id, token, profile }) => {
+    myToken = token || myToken;
+    myProfile = profile;
+    if (token) localStorage.setItem("wayn_token", token);
+    localStorage.setItem("wayn_profile", JSON.stringify(profile));
+    updateProfileUI();
+    renderOnlineList();
+    renderRankTab();
+    toast(t("تم تسجيل دخولك ومزامنة حسابك!","Logged in and synced!"));
+    if (pendingInviteRoom) {
+      const code = pendingInviteRoom;
+      pendingInviteRoom = "";
+      history.replaceState({}, "", location.pathname);
+      socket.emit("joinInvite", { room: code });
+    }
+  });
+
+  socket.on("profileSync", (profile) => {
+    if (!profile) return;
+    myProfile = profile;
+    localStorage.setItem("wayn_profile", JSON.stringify(profile));
+    updateProfileUI();
+    renderOnlineList();
+    renderRankTab();
+  });
+
+  socket.on("room", ({ room, gameType, message, opponent, state }) => {
+    activeArenaMode = "online";
+    currentRoom = room;
+    currentGameType = gameType;
+    resetArenaChrome(
+      gameName(gameType),
+      opponent ? t(`ضد ${opponent}`,`vs ${opponent}`) : message,
+      { showInvite: !opponent, showRematch: false }
+    );
+    renderOnlineGameState(state);
+  });
+  socket.on("game", (state) => {
+    if (activeArenaMode === "online") renderOnlineGameState(state);
+  });
+  socket.on("queue", ({ message }) => toast(message));
+  socket.on("opponent", ({ message }) => toast(message));
+  socket.on("notice", ({ message }) => toast(message));
+  socket.on("errorMessage", ({ message }) => toast(message));
+  socket.on("closed", ({ message }) => {
+    toast(message);
+    currentRoom = null;
+    activeArenaMode = null;
+    document.getElementById("arena").classList.add("hidden");
+  });
+  socket.on("result", ({ message }) => {
+    document.getElementById("arenaStatus").textContent = message;
+    document.getElementById("rematchBtn").classList.remove("hidden");
+    toast(message);
+  });
+  socket.on("onlinePlayers", (list) => {
+    onlinePlayersCache = Array.isArray(list) ? list : [];
+    renderOnlineList();
+  });
+  socket.on("challengeReceived", (data) => {
+    openModal("challenge", data);
+  });
+  socket.on("leaderboard", (d) => {
+    if (!d) return;
+    leaderboardData = d;
+    document.getElementById("statOnline").textContent = d.onlineCount ?? 0;
+    document.getElementById("statMatches").textContent = d.matches ?? 0;
+    document.getElementById("statCup").textContent = d.weeklyCup
+      ? `${wilayaDisplay(d.weeklyCup.name)} (${d.weeklyCup.points})`
+      : "—";
+    renderRankTab();
+  });
+}
+
+// --- Boot ---
+applyLang();
+if (location.protocol === "http:" || location.protocol === "https:") {
+  const s = document.createElement("script");
+  s.src = "/socket.io/socket.io.js";
+  s.async = true;
+  s.onload = () => initSocket();
+  s.onerror = () => {
+    setConnectionMode("local");
+    if (pendingInviteRoom) {
+      toast(t("رابط الدعوة يحتاج تشغيل خادم أونلاين (start.bat أو npm start).","Invite links require the online server (start.bat or npm start)."));
+    }
+  };
+  document.head.appendChild(s);
+} else {
+  setConnectionMode("local");
+  if (pendingInviteRoom) {
+    toast(t("رابط الدعوة يحتاج تشغيل خادم أونلاين (start.bat أو npm start).","Invite links require the online server (start.bat or npm start)."));
+  }
+}
+</script>
+</body>
+</html>
